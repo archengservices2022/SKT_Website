@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SKT Innovations Pvt Ltd | Engineering & Technology Solutions</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:#0b1f3a; --navy-mid:#122d52; --gold:#e8a020; --gold-light:#f5bc4a;
+  --white:#fff; --off:#f4f7fc; --gl:#e0e8f0; --gray:#7a8fa8; --text:#1e2d42;
+  --sh:0 8px 40px rgba(11,31,58,.12); --shl:0 20px 60px rgba(11,31,58,.18);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--white);color:var(--text);overflow-x:hidden}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-thumb{background:var(--gold);border-radius:2px}
+img{display:block;max-width:100%}a{text-decoration:none;color:inherit}
+
+/* PRELOADER */
+#preloader{position:fixed;inset:0;background:var(--navy);z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;animation:fadeOut .5s ease 2.2s forwards}
+.pre-logo{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;color:#fff;letter-spacing:6px}
+.pre-logo span{color:var(--gold)}
+.pre-bar{width:200px;height:3px;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden}
+.pre-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-light));animation:lb 2s ease forwards}
+@keyframes lb{from{width:0}to{width:100%}}
+@keyframes fadeOut{to{opacity:0;visibility:hidden}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+/* TOPBAR */
+.topbar{background:var(--navy);padding:9px 0;border-bottom:2px solid var(--gold);font-size:.77rem;font-weight:500}
+.topbar .inner{max-width:1280px;margin:auto;padding:0 30px;display:flex;justify-content:space-between;align-items:center}
+.topbar a{color:rgba(255,255,255,.8);transition:color .2s}
+.topbar a:hover{color:var(--gold)}
+.topbar-right{display:flex;gap:22px;align-items:center}
+.topbar-right span{display:flex;align-items:center;gap:6px;color:rgba(255,255,255,.7);white-space:nowrap}
+
+/* HEADER */
+header{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,.98);backdrop-filter:blur(12px);box-shadow:0 2px 20px rgba(11,31,58,.1);border-bottom:1px solid var(--gl)}
+.header-inner{max-width:1280px;margin:auto;padding:0 30px;display:flex;align-items:center;gap:16px;height:72px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-icon{width:44px;height:44px;background:var(--navy);border-radius:9px;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:1.2rem;color:var(--gold);flex-shrink:0}
+.logo-name{font-family:'Barlow Condensed',sans-serif;font-size:1.25rem;font-weight:700;color:var(--navy);line-height:1.1}
+.logo-sub{font-size:.6rem;color:var(--gold);letter-spacing:2px;text-transform:uppercase}
+
+nav{display:flex;align-items:center;gap:0;margin-left:auto}
+.nav-item{position:relative}
+.nav-link{display:flex;align-items:center;gap:4px;padding:0 13px;height:72px;font-size:.82rem;font-weight:600;color:var(--text);text-transform:uppercase;letter-spacing:.3px;transition:color .2s;position:relative;border:none;background:none;cursor:pointer;font-family:inherit;white-space:nowrap}
+.nav-link::after{content:'';position:absolute;bottom:0;left:13px;right:13px;height:3px;background:var(--gold);transform:scaleX(0);transition:transform .2s}
+.nav-link:hover,.nav-link.active{color:var(--navy)}
+.nav-link:hover::after,.nav-link.active::after{transform:scaleX(1)}
+.nav-arrow{font-size:.55rem;color:var(--gray)}
+.nav-item:hover .nav-arrow{color:var(--gold)}
+
+/* DROPDOWN */
+.dropdown{position:absolute;top:100%;left:0;min-width:240px;background:var(--white);border:1px solid var(--gl);border-top:3px solid var(--gold);border-radius:0 0 10px 10px;opacity:0;visibility:hidden;transform:translateY(-6px);transition:all .22s;z-index:999;box-shadow:var(--shl)}
+.nav-item:hover .dropdown{opacity:1;visibility:visible;transform:translateY(0)}
+.dropdown a{display:flex;align-items:center;gap:9px;padding:10px 18px;font-size:.81rem;color:var(--gray);transition:all .18s;border-bottom:1px solid var(--gl);font-weight:500}
+.dropdown a:last-child{border-bottom:none;border-radius:0 0 10px 10px}
+.dropdown a:hover{color:var(--navy);background:var(--off);padding-left:23px}
+.dropdown .dot{width:6px;height:6px;background:var(--gold);border-radius:50%;flex-shrink:0}
+
+.btn-quote{margin-left:8px;padding:10px 22px;background:var(--gold);color:var(--navy);font-size:.8rem;font-weight:700;letter-spacing:.5px;border-radius:5px;text-transform:uppercase;transition:all .2s;white-space:nowrap;border:none;cursor:pointer;font-family:inherit}
+.btn-quote:hover{background:var(--navy);color:var(--gold);transform:translateY(-2px)}
+
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;margin-left:auto}
+.hamburger span{width:22px;height:2px;background:var(--navy);transition:all .3s}
+
+/* MOBILE NAV */
+.mobile-nav{display:none;position:fixed;inset:0;background:var(--white);z-index:9998;flex-direction:column;padding:80px 30px 30px;overflow-y:auto}
+.mobile-nav.open{display:flex}
+.mobile-nav a{display:block;padding:13px 0;font-size:.95rem;font-weight:700;color:var(--text);border-bottom:1px solid var(--gl);text-transform:uppercase;letter-spacing:.5px}
+.mobile-nav a:hover{color:var(--gold)}
+.mob-close{position:absolute;top:20px;right:20px;background:none;border:none;color:var(--navy);font-size:1.5rem;cursor:pointer}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{position:relative;min-height:25vh;display:flex;align-items:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center top}
+
+.hero-overlay{position:absolute;inset:0;z-index:1;
+  background:
+    linear-gradient(105deg,
+      rgba(6,14,28,0.85) 0%,
+      rgba(8,20,40,0.70) 38%,
+      rgba(10,24,46,0.35) 65%,
+      rgba(10,24,46,0.10) 100%
+    );
+}
+.hero-overlay::after{
+  content:'';
+  position:absolute;
+  bottom:0;left:0;right:0;
+  height:180px;
+  background:linear-gradient(to top,rgba(6,14,28,0.55) 0%,transparent 100%);
+}
+
+.hero-inner{max-width:1280px;margin:auto;padding:10px 30px;display:grid;grid-template-columns:1fr 460px;gap:20px;align-items:center;position:relative;z-index:2;width:100%}
+
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(232,160,32,.13);border:1px solid rgba(232,160,32,.38);padding:6px 16px;border-radius:30px;font-size:.72rem;color:var(--gold);font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:22px;animation:fadeUp .6s ease .2s both;backdrop-filter:blur(4px)}
+.hero-tag::before{content:'';width:7px;height:7px;background:var(--gold);border-radius:50%;animation:blink 1.5s infinite}
+.hero h1{font-family:'Barlow Condensed',sans-serif;font-size:clamp(2.6rem,5vw,4.4rem);font-weight:800;line-height:1.0;color:#fff;margin-bottom:20px;animation:fadeUp .6s ease .32s both;text-transform:uppercase;letter-spacing:1px;text-shadow:0 2px 24px rgba(0,0,0,.18)}
+.hero h1 em{color:var(--gold);font-style:normal;display:block}
+.hero-desc{font-size:1rem;color:rgba(255,255,255,.88);line-height:1.8;margin-bottom:14px;animation:fadeUp .6s ease .44s both;max-width:530px;text-shadow:0 1px 8px rgba(0,0,0,.18)}
+.hero-cert{font-size:.82rem;color:rgba(255,255,255,.62);margin-bottom:34px;animation:fadeUp .6s ease .5s both;line-height:1.8}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;animation:fadeUp .6s ease .58s both}
+.btn-primary{padding:13px 28px;background:var(--gold);color:var(--navy);font-weight:700;font-size:.88rem;border:2px solid var(--gold);border-radius:5px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:all .25s;letter-spacing:.5px;text-transform:uppercase}
+.btn-primary:hover{background:transparent;color:var(--gold);transform:translateY(-3px)}
+.btn-secondary{padding:13px 28px;background:rgba(255,255,255,.08);color:#fff;font-weight:600;font-size:.88rem;border:2px solid rgba(255,255,255,.3);border-radius:5px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:all .25s;text-transform:uppercase;backdrop-filter:blur(4px)}
+.btn-secondary:hover{border-color:var(--gold);color:var(--gold);background:rgba(232,160,32,.08);transform:translateY(-3px)}
+
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:44px;border:1px solid rgba(255,255,255,.12);border-radius:9px;overflow:hidden;background:rgba(255,255,255,.06);animation:fadeUp .6s ease .72s both;backdrop-filter:blur(12px)}
+.stat{padding:18px 12px;text-align:center;border-right:1px solid rgba(255,255,255,.1)}
+.stat:last-child{border-right:none}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--gold);line-height:1}
+.stat-label{font-size:.68rem;color:rgba(255,255,255,.55);text-transform:uppercase;letter-spacing:1px;margin-top:3px}
+
+/* RIGHT panel */
+.hero-img-panel{animation:fadeUp .7s ease .4s both;position:relative}
+.hero-right-stack{display:flex;flex-direction:column;gap:12px}
+.hero-img-main{border-radius:14px;overflow:hidden;height:260px;box-shadow:0 24px 64px rgba(0,0,0,.45);position:relative;border:2px solid rgba(232,160,32,.3)}
+.hero-img-main img{width:100%;height:100%;object-fit:cover;object-position:center}
+.hero-img-main::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(11,31,58,.82) 100%)}
+.hero-img-caption{position:absolute;bottom:0;left:0;right:0;padding:18px 20px;z-index:2}
+.hero-img-caption h3{font-family:'Barlow Condensed',sans-serif;font-size:1.15rem;font-weight:800;color:#fff;text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px}
+.hero-img-caption p{font-size:.75rem;color:rgba(255,255,255,.72)}
+.hero-img-badges{display:flex;gap:8px;margin-bottom:10px}
+.hero-badge-pill{background:rgba(232,160,32,.92);color:var(--navy);font-size:.7rem;font-weight:800;padding:5px 12px;border-radius:30px;text-transform:uppercase;letter-spacing:.5px;box-shadow:0 4px 16px rgba(232,160,32,.4)}
+.hero-mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hero-mini-img{border-radius:9px;overflow:hidden;height:120px;position:relative;border:2px solid rgba(232,160,32,.2);box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.hero-mini-img img{width:100%;height:100%;object-fit:cover}
+.hero-mini-label{position:absolute;bottom:0;left:0;right:0;background:rgba(11,31,58,.85);padding:6px 10px;font-size:.68rem;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.5px}
+
+/* TRUST BAR */
+.trust-bar{background:var(--off);border-bottom:1px solid var(--gl);padding:18px 0}
+.trust-bar .inner{max-width:1280px;margin:auto;padding:0 30px;display:flex;align-items:center;justify-content:center;gap:44px;flex-wrap:wrap}
+.trust-item{display:flex;align-items:center;gap:9px}
+.trust-icon{width:34px;height:34px;background:var(--navy);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:.9rem}
+.trust-text{font-size:.8rem;font-weight:600;color:var(--navy)}
+
+/* SECTIONS */
+section{padding:88px 0}
+.container{max-width:1280px;margin:auto;padding:0 30px}
+.section-tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold);background:rgba(232,160,32,.1);padding:4px 13px;border-radius:3px;margin-bottom:11px}
+.section-title{font-family:'Barlow Condensed',sans-serif;font-size:clamp(1.8rem,3.2vw,2.8rem);font-weight:800;line-height:1.1;text-transform:uppercase;color:var(--navy)}
+.section-title span{color:var(--gold)}
+.section-title.white{color:#fff}
+.section-desc{font-size:.96rem;color:var(--gray);line-height:1.8;max-width:550px}
+.divider{width:48px;height:4px;background:var(--gold);margin-top:14px;border-radius:2px}
+.divider.c{margin:14px auto 0}
+
+/* ABOUT */
+.about-section{background:var(--white);padding:88px 0}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.about-left .section-tag{margin-bottom:10px}
+.about-left h2{font-family:'Barlow Condensed',sans-serif;font-size:clamp(2rem,3.5vw,3rem);font-weight:800;color:var(--navy);text-transform:uppercase;line-height:1.05;margin-bottom:16px}
+.about-left h2 span{color:var(--gold)}
+.about-left p{font-size:.96rem;color:var(--gray);line-height:1.88;margin-bottom:16px}
+.about-btn{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:13px 28px;background:var(--navy);color:#fff;font-size:.86rem;font-weight:700;border-radius:5px;text-transform:uppercase;letter-spacing:.5px;transition:all .25s}
+.about-btn:hover{background:var(--gold);color:var(--navy);transform:translateY(-2px)}
+.about-points{margin:22px 0;display:flex;flex-direction:column;gap:10px}
+.about-point{display:flex;align-items:flex-start;gap:11px;padding:10px 14px;background:var(--off);border-radius:7px;border-left:3px solid var(--gold)}
+.about-point-icon{font-size:1.1rem;flex-shrink:0;margin-top:1px}
+.about-point div h5{font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;color:var(--navy);margin-bottom:2px;text-transform:uppercase}
+.about-point div p{font-size:.82rem;color:var(--gray);line-height:1.5;margin:0}
+
+.about-right{position:relative}
+.about-single-img{border-radius:14px;overflow:hidden;height:440px;box-shadow:var(--shl);position:relative;border:2px solid var(--gl)}
+.about-single-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.about-single-img:hover img{transform:scale(1.03)}
+.about-single-img::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 55%,rgba(11,31,58,.8) 100%)}
+.about-img-label{position:absolute;bottom:0;left:0;right:0;padding:22px 22px;z-index:2}
+.about-img-label h4{font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;font-weight:800;color:#fff;text-transform:uppercase;margin-bottom:6px}
+.about-img-label .pills{display:flex;flex-wrap:wrap;gap:7px}
+.about-img-label .pill{background:rgba(232,160,32,.2);border:1px solid rgba(232,160,32,.4);color:var(--gold);font-size:.68rem;font-weight:700;padding:4px 10px;border-radius:20px;letter-spacing:.5px;text-transform:uppercase}
+.about-single-img::before{content:'';position:absolute;top:0;right:0;width:0;height:0;border-style:solid;border-width:0 44px 44px 0;border-color:transparent var(--gold) transparent transparent;z-index:3}
+
+/* SERVICES */
+.svc-intro-row{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;margin-bottom:48px}
+.svc-intro-img{border-radius:14px;overflow:hidden;position:relative;height:330px;box-shadow:var(--shl)}
+.svc-intro-img img{width:100%;height:100%;object-fit:cover}
+.svc-intro-img::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(11,31,58,.25) 0%,transparent 60%)}
+.svc-badge{position:absolute;bottom:18px;left:18px;z-index:2;background:var(--navy);color:var(--gold);padding:9px 16px;border-radius:7px;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;border-left:3px solid var(--gold)}
+
+/* SERVICE CARDS */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:20px}
+.svc-card{background:#fff;border:1px solid var(--gl);border-radius:11px;overflow:hidden;cursor:pointer;transition:all .3s;box-shadow:0 4px 14px rgba(11,31,58,.07)}
+.svc-card:hover{transform:translateY(-6px);box-shadow:var(--shl);border-color:var(--gold)}
+.card-img{height:175px;overflow:hidden;position:relative}
+.card-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.svc-card:hover .card-img img{transform:scale(1.05)}
+.card-img-ov{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(11,31,58,.65))}
+.card-body{padding:20px}
+.card-icon{width:44px;height:44px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:12px;background:rgba(232,160,32,.1);border:1px solid rgba(232,160,32,.2)}
+.svc-card h3{font-family:'Barlow Condensed',sans-serif;font-size:1.15rem;font-weight:700;margin-bottom:8px;color:var(--navy);text-transform:uppercase}
+.svc-card p{font-size:.84rem;color:var(--gray);line-height:1.7}
+.card-learn{display:inline-flex;align-items:center;gap:6px;color:var(--gold);font-size:.78rem;font-weight:700;margin-top:13px;text-transform:uppercase;letter-spacing:.5px;transition:gap .2s;background:none;border:none;cursor:pointer;padding:0;font-family:inherit}
+.card-learn:hover{gap:10px;color:var(--navy)}
+
+.sw-light .svc-card{background:#fff;border-color:var(--gl)}
+.sw-light .svc-card:hover{border-color:var(--gold)}
+.sw-light .svc-card h3{color:var(--navy)}
+.sw-light .svc-card p{color:var(--gray)}
+
+/* METRICS */
+.metrics-bar{background:var(--gold);padding:38px 0}
+.metrics-inner{max-width:1280px;margin:auto;padding:0 30px;display:grid;grid-template-columns:repeat(5,1fr)}
+.metric-item{text-align:center;padding:8px;border-right:1px solid rgba(11,31,58,.15)}
+.metric-item:last-child{border-right:none}
+.metric-num{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;color:var(--navy);line-height:1}
+.metric-label{font-size:.75rem;font-weight:700;color:rgba(11,31,58,.7);text-transform:uppercase;letter-spacing:1px;margin-top:3px}
+
+/* WHY US */
+.why-section{background:var(--navy);padding:88px 0}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.why-img-wrap{position:relative}
+.why-main-img{border-radius:14px;overflow:hidden;height:490px;box-shadow:var(--shl)}
+.why-main-img img{width:100%;height:100%;object-fit:cover}
+.why-badge{position:absolute;bottom:-18px;right:-18px;background:var(--gold);color:var(--navy);border-radius:11px;padding:18px 22px;text-align:center;box-shadow:0 12px 32px rgba(232,160,32,.4)}
+.why-badge .num{font-family:'Bebas Neue',sans-serif;font-size:2.6rem;line-height:1}
+.why-badge .lbl{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:1px}
+.features-list{display:flex;flex-direction:column;gap:18px;margin-top:28px}
+.feature-item{display:flex;gap:15px;align-items:flex-start;padding:18px;border-radius:9px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);transition:all .3s}
+.feature-item:hover{background:rgba(232,160,32,.08);border-color:rgba(232,160,32,.2)}
+.feature-num{width:40px;height:40px;background:rgba(232,160,32,.15);border:1px solid rgba(232,160,32,.3);border-radius:7px;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:.95rem;color:var(--gold);flex-shrink:0}
+.feature-item h4{font-family:'Barlow Condensed',sans-serif;font-size:1.05rem;font-weight:700;margin-bottom:4px;color:#fff;text-transform:uppercase}
+.feature-item p{font-size:.85rem;color:rgba(255,255,255,.58);line-height:1.6}
+
+/* PROCESS */
+.process-section{background:var(--off)}
+.process-steps{display:grid;grid-template-columns:repeat(6,1fr);gap:0;position:relative;margin-top:18px}
+.process-steps::before{content:'';position:absolute;top:33px;left:calc(100%/12);right:calc(100%/12);height:2px;background:linear-gradient(90deg,var(--gold),var(--navy));z-index:0}
+.process-step{text-align:center;padding:0 10px;position:relative;z-index:1}
+.step-circle{width:66px;height:66px;border-radius:50%;margin:0 auto 16px;border:3px solid var(--navy);background:#fff;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--navy);transition:all .3s;box-shadow:0 4px 14px rgba(11,31,58,.1)}
+.process-step:hover .step-circle{background:var(--navy);color:var(--gold);transform:scale(1.1)}
+.process-step h4{font-family:'Barlow Condensed',sans-serif;font-size:.95rem;font-weight:700;margin-bottom:6px;color:var(--navy);text-transform:uppercase}
+.process-step p{font-size:.76rem;color:var(--gray);line-height:1.55}
+
+/* INDUSTRIES */
+.industries-section{background:#fff}
+.ind-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.ind-card{border-radius:11px;overflow:hidden;cursor:pointer;transition:all .3s;border:1px solid var(--gl)}
+.ind-card:hover{border-color:var(--gold);transform:translateY(-4px);box-shadow:var(--sh)}
+.ind-img{height:135px;overflow:hidden}
+.ind-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.ind-card:hover .ind-img img{transform:scale(1.06)}
+.ind-body{padding:14px 16px;background:var(--off);display:flex;align-items:center;gap:9px}
+.ind-body span{font-size:1.2rem}
+.ind-body p{font-size:.84rem;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.5px}
+
+/* TECH */
+.tech-section{background:var(--navy);padding:72px 0;overflow:hidden}
+.tech-scroll-wrap{overflow:hidden;margin-top:38px;padding:8px 0}
+.tech-scroll{display:flex;gap:12px;animation:scrollL 26s linear infinite;width:max-content}
+.tech-scroll:hover{animation-play-state:paused}
+@keyframes scrollL{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tech-badge{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:5px;padding:9px 20px;font-size:.81rem;font-weight:600;color:rgba(255,255,255,.55);white-space:nowrap;transition:all .2s}
+.tech-badge:hover{color:var(--gold);border-color:var(--gold)}
+
+/* CTA */
+.cta-banner{background:var(--gold);padding:65px 0;position:relative;overflow:hidden}
+.cta-banner::before{content:'SKT';font-family:'Bebas Neue',sans-serif;position:absolute;font-size:22rem;opacity:.06;color:var(--navy);top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none}
+.cta-inner{max-width:1280px;margin:auto;padding:0 30px;display:flex;align-items:center;justify-content:space-between;gap:36px;flex-wrap:wrap;position:relative;z-index:1}
+.cta-text h2{font-family:'Barlow Condensed',sans-serif;font-size:clamp(1.7rem,2.8vw,2.6rem);font-weight:800;color:var(--navy);text-transform:uppercase;margin-bottom:6px}
+.cta-text p{font-size:.96rem;color:rgba(11,31,58,.7)}
+.btn-cta{padding:15px 34px;background:var(--navy);color:var(--gold);font-weight:700;font-size:.88rem;border-radius:5px;text-transform:uppercase;letter-spacing:.5px;transition:all .2s;white-space:nowrap}
+.btn-cta:hover{background:#fff;color:var(--navy);transform:translateY(-2px)}
+
+/* CONTACT */
+.contact-section{background:var(--off)}
+.contact-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:56px;align-items:start}
+.contact-item{display:flex;gap:15px;align-items:flex-start;padding:20px 0;border-bottom:1px solid var(--gl)}
+.contact-item:first-child{padding-top:0}
+.contact-icon{width:44px;height:44px;border-radius:9px;background:var(--navy);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.contact-item h4{font-family:'Barlow Condensed',sans-serif;font-size:.95rem;font-weight:700;margin-bottom:3px;color:var(--navy);text-transform:uppercase;letter-spacing:.5px}
+.contact-item p,.contact-item a{font-size:.88rem;color:var(--gray);line-height:1.6}
+.contact-item a:hover{color:var(--gold)}
+.contact-form{background:#fff;border:1px solid var(--gl);border-radius:14px;padding:36px;box-shadow:var(--sh)}
+.contact-form h3{font-family:'Barlow Condensed',sans-serif;font-size:1.5rem;font-weight:800;margin-bottom:6px;color:var(--navy);text-transform:uppercase}
+.contact-form .sub{font-size:.85rem;color:var(--gray);margin-bottom:24px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-size:.72rem;font-weight:700;color:var(--navy);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px}
+.form-group input,.form-group select,.form-group textarea{width:100%;background:var(--off);border:1px solid var(--gl);border-radius:6px;padding:11px 14px;color:var(--text);font-size:.88rem;font-family:'DM Sans',sans-serif;transition:border-color .2s;outline:none}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--gold);background:#fff}
+.form-group textarea{resize:vertical;min-height:106px}
+.btn-submit{width:100%;padding:14px;background:var(--navy);color:#fff;font-size:.9rem;font-weight:700;border:2px solid var(--navy);border-radius:6px;cursor:pointer;letter-spacing:.8px;text-transform:uppercase;font-family:'DM Sans',sans-serif;transition:all .3s}
+.btn-submit:hover{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+#form-success{display:none;padding:12px;background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.28);border-radius:5px;color:#16a34a;font-weight:700;text-align:center;margin-top:12px;font-size:.86rem}
+
+/* FOOTER */
+footer{background:var(--navy);color:rgba(255,255,255,.6);border-top:3px solid var(--gold);padding:0}
+.footer-top{padding:60px 0 48px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:46px}
+.footer-brand{display:flex;align-items:center;gap:11px;margin-bottom:16px}
+.footer-brand-icon{width:40px;height:40px;background:var(--gold);border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:1.05rem;color:var(--navy)}
+.footer-brand-name{font-family:'Barlow Condensed',sans-serif;font-size:1.15rem;font-weight:800;color:#fff;text-transform:uppercase;line-height:1.1}
+.footer-brand-sub{font-size:.6rem;color:var(--gold);letter-spacing:2px;text-transform:uppercase}
+.footer-desc{font-size:.84rem;color:rgba(255,255,255,.45);line-height:1.85;margin-bottom:18px}
+.cin-badge{display:inline-block;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:4px;padding:4px 11px;font-size:.7rem;font-family:monospace;color:var(--gold)}
+.social-links{display:flex;gap:9px;margin-top:16px}
+.social-link{width:34px;height:34px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:7px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.45);font-size:.82rem;transition:all .2s}
+.social-link:hover{background:var(--gold);border-color:var(--gold);color:var(--navy);transform:translateY(-2px)}
+.footer-col h5{font-family:'Barlow Condensed',sans-serif;font-size:.95rem;font-weight:700;margin-bottom:16px;text-transform:uppercase;letter-spacing:1px;color:#fff;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.08)}
+.footer-col ul{list-style:none}
+.footer-col ul li{margin-bottom:9px}
+.footer-col ul li a{font-size:.84rem;color:rgba(255,255,255,.45);transition:all .2s;display:flex;align-items:center;gap:6px}
+.footer-col ul li a::before{content:'→';color:var(--gold);font-size:.65rem;opacity:0;transition:opacity .2s}
+.footer-col ul li a:hover{color:var(--gold-light);padding-left:4px}
+.footer-col ul li a:hover::before{opacity:1}
+.footer-mid{border-top:1px solid rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.07);padding:16px 0}
+.footer-mid-inner{max-width:1280px;margin:auto;padding:0 30px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.footer-certs{display:flex;gap:20px;flex-wrap:wrap}
+.footer-cert-item{display:flex;align-items:center;gap:7px;font-size:.74rem;color:rgba(255,255,255,.4)}
+.footer-cert-icon{width:22px;height:22px;border-radius:4px;background:rgba(232,160,32,.12);border:1px solid rgba(232,160,32,.22);display:flex;align-items:center;justify-content:center;font-size:.7rem}
+.footer-contact-mini a{font-size:.76rem;color:rgba(255,255,255,.4);margin-right:18px;transition:color .2s}
+.footer-contact-mini a:hover{color:var(--gold)}
+.footer-bottom{padding:18px 0}
+.footer-bottom-inner{max-width:1280px;margin:auto;padding:0 30px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.footer-bottom p{font-size:.76rem;color:rgba(255,255,255,.28)}
+.footer-bottom a{color:var(--gold)}
+
+/* SERVICE DETAIL PAGE */
+#detail-page{display:none;position:fixed;inset:0;z-index:9500;background:#fff;overflow-y:auto}
+#detail-page.open{display:block;animation:slideIn .38s cubic-bezier(.4,0,.2,1)}
+@keyframes slideIn{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
+
+.detail-topbar{background:var(--navy);padding:9px 0;border-bottom:2px solid var(--gold);font-size:.77rem;font-weight:500}
+.detail-topbar .inner{max-width:1280px;margin:auto;padding:0 30px;display:flex;justify-content:space-between;align-items:center}
+.detail-topbar a{color:rgba(255,255,255,.8);transition:color .2s}
+.detail-topbar a:hover{color:var(--gold)}
+.detail-topbar-right{display:flex;gap:22px;align-items:center}
+.detail-topbar-right span{display:flex;align-items:center;gap:6px;color:rgba(255,255,255,.7);white-space:nowrap}
+
+.detail-header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.98);backdrop-filter:blur(12px);box-shadow:0 2px 20px rgba(11,31,58,.1);border-bottom:1px solid var(--gl)}
+.detail-header-inner{max-width:1280px;margin:auto;padding:0 30px;display:flex;align-items:center;gap:16px;height:72px;position:relative;padding-left:0}
+.detail-back-btn{background:none;border:none;font-size:1.2rem;color:var(--navy);cursor:pointer;padding:4px 8px 4px 30px;transition:all .2s;border-radius:5px;font-family:inherit;display:flex;align-items:center;margin-right:0;order:-1}
+.detail-back-btn:hover{color:var(--gold)}
+.detail-logo{display:flex;align-items:center;gap:12px;cursor:pointer;flex:1}
+.detail-logo-icon{width:44px;height:44px;background:var(--navy);border-radius:9px;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:1.2rem;color:var(--gold);flex-shrink:0}
+.detail-logo-name{font-family:'Barlow Condensed',sans-serif;font-size:1.25rem;font-weight:700;color:var(--navy);line-height:1.1}
+.detail-logo-sub{font-size:.6rem;color:var(--gold);letter-spacing:2px;text-transform:uppercase}
+
+.detail-hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;margin-left:auto}
+.detail-hamburger span{width:22px;height:2px;background:var(--navy);transition:all .3s}
+.detail-nav-close{display:none;position:absolute;top:20px;right:20px;background:none;border:none;color:var(--navy);font-size:1.5rem;cursor:pointer;font-weight:300}
+.detail-nav{display:flex;align-items:center;gap:0;margin-left:auto}
+.detail-nav-item{position:relative}
+.detail-nav-link{display:flex;align-items:center;gap:4px;padding:0 13px;height:72px;font-size:.82rem;font-weight:600;color:var(--text);text-transform:uppercase;letter-spacing:.3px;transition:color .2s;position:relative;border:none;background:none;cursor:pointer;font-family:inherit;white-space:nowrap}
+.detail-nav-link::after{content:'';position:absolute;bottom:0;left:13px;right:13px;height:3px;background:var(--gold);transform:scaleX(0);transition:transform .2s}
+.detail-nav-link:hover{color:var(--navy)}
+.detail-nav-link:hover::after{transform:scaleX(1)}
+.detail-nav-drop{position:absolute;top:100%;left:0;min-width:240px;background:var(--white);border:1px solid var(--gl);border-top:3px solid var(--gold);border-radius:0 0 10px 10px;opacity:0;visibility:hidden;transform:translateY(-6px);transition:all .22s;z-index:999;box-shadow:var(--shl)}
+.detail-nav-item:hover .detail-nav-drop{opacity:1;visibility:visible;transform:translateY(0)}
+.detail-nav-drop a{display:flex;align-items:center;gap:9px;padding:10px 18px;font-size:.81rem;color:var(--gray);transition:all .18s;border-bottom:1px solid var(--gl);font-weight:500}
+.detail-nav-drop a:last-child{border-bottom:none;border-radius:0 0 10px 10px}
+.detail-nav-drop a:hover{color:var(--navy);background:var(--off);padding-left:23px}
+.detail-nav-drop .dot{width:6px;height:6px;background:var(--gold);border-radius:50%;flex-shrink:0}
+.detail-btn-quote{margin-left:8px;padding:10px 22px;background:var(--gold);color:var(--navy);font-size:.8rem;font-weight:700;letter-spacing:.5px;border-radius:5px;text-transform:uppercase;transition:all .2s;white-space:nowrap;border:none;cursor:pointer;font-family:inherit}
+.detail-btn-quote:hover{background:var(--navy);color:var(--gold);transform:translateY(-2px)}
+
+.detail-hero{height:460px;position:relative;overflow:hidden}
+.detail-hero img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.detail-hero-ov{position:absolute;inset:0;
+  background:
+    linear-gradient(to right,rgba(6,14,28,0.78) 0%,rgba(6,14,28,0.55) 50%,rgba(6,14,28,0.2) 100%),
+    linear-gradient(to top,rgba(6,14,28,0.65) 0%,transparent 55%);
+}
+.detail-hero-content{position:absolute;bottom:0;left:0;right:0;padding:44px 50px 42px}
+.detail-hero-content .section-tag{margin-bottom:10px}
+.detail-hero-content h1{font-family:'Barlow Condensed',sans-serif;font-size:clamp(2rem,4.5vw,3.4rem);font-weight:800;color:#fff;line-height:1;letter-spacing:1px;margin-bottom:14px;text-transform:uppercase;text-shadow:0 2px 20px rgba(0,0,0,.25)}
+.detail-hero-content p{font-size:.98rem;color:rgba(255,255,255,.78);max-width:610px;line-height:1.8;text-shadow:0 1px 8px rgba(0,0,0,.18)}
+
+.detail-body{max-width:1280px;margin:auto;padding:60px 30px}
+.detail-main-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:60px;align-items:start}
+
+.detail-about h2{font-family:'Barlow Condensed',sans-serif;font-size:1.85rem;font-weight:800;color:var(--navy);margin-bottom:16px;text-transform:uppercase}
+.detail-about p{font-size:.92rem;color:var(--gray);line-height:1.9;margin-bottom:12px}
+.detail-about ul{list-style:none;margin:16px 0}
+.detail-about ul li{display:flex;align-items:flex-start;gap:10px;padding:8px 0;font-size:.9rem;color:var(--text);border-bottom:1px solid var(--gl)}
+.detail-about ul li:last-child{border-bottom:none}
+.detail-about ul li::before{content:'→';color:var(--gold);font-weight:700;flex-shrink:0;margin-top:1px}
+
+.detail-box{background:var(--off);border:1px solid var(--gl);border-radius:11px;padding:24px;margin-bottom:16px}
+.detail-box h3{font-family:'Barlow Condensed',sans-serif;font-size:.85rem;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:1px;margin-bottom:14px}
+.del-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--gl)}
+.del-row:last-child{border-bottom:none}
+.del-check{width:24px;height:24px;border-radius:5px;background:rgba(232,160,32,.1);border:1px solid rgba(232,160,32,.2);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:.7rem;flex-shrink:0;font-weight:700}
+.del-row span{font-size:.85rem;color:var(--text)}
+.tools-wrap{display:flex;flex-wrap:wrap;gap:7px}
+.tool-chip{background:var(--navy);color:var(--gold-light);font-size:.74rem;font-weight:600;padding:5px 12px;border-radius:5px}
+.detail-proc{background:var(--navy);border-radius:11px;padding:24px;margin-top:16px}
+.detail-proc h3{font-size:.82rem;font-weight:700;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:1px;margin-bottom:14px}
+.dp-step{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.dp-step:last-child{border-bottom:none}
+.dp-n{width:26px;height:26px;border-radius:5px;background:rgba(232,160,32,.12);border:1px solid rgba(232,160,32,.2);display:flex;align-items:center;justify-content:center;font-size:.74rem;font-weight:700;color:var(--gold);flex-shrink:0}
+.dp-step p{font-size:.8rem;color:rgba(255,255,255,.52);line-height:1.55}
+
+.detail-gallery{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:220px 220px;gap:12px;margin-top:42px}
+.detail-gallery img{width:100%;height:100%;object-fit:cover;border-radius:9px;transition:transform .3s}
+.detail-gallery img:hover{transform:scale(1.02)}
+.detail-gallery img:first-child{grid-row:1/3;height:100%}
+
+.detail-faq{margin-top:48px}
+.detail-faq h2{font-family:'Barlow Condensed',sans-serif;font-size:1.6rem;font-weight:800;color:var(--navy);margin-bottom:22px;text-transform:uppercase}
+.faq-item{border:1px solid var(--gl);border-radius:8px;overflow:hidden;margin-bottom:8px}
+.faq-q{display:flex;align-items:center;justify-content:space-between;padding:15px 18px;cursor:pointer;background:#fff;font-weight:700;font-size:.87rem;color:var(--navy);transition:all .2s}
+.faq-q:hover{background:var(--off)}
+.faq-icon{font-size:.85rem;color:var(--gold);transition:transform .25s;flex-shrink:0}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease;background:var(--off)}
+.faq-a-inner{padding:13px 18px;font-size:.86rem;color:var(--gray);line-height:1.75}
+.faq-item.open .faq-a{max-height:300px}
+.faq-item.open .faq-icon{transform:rotate(45deg)}
+
+.detail-cta{background:var(--navy);border-radius:14px;padding:46px;margin-top:50px;text-align:center;position:relative;overflow:hidden}
+.detail-cta::before{content:'';position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=800&q=40') center/cover;opacity:.06}
+.detail-cta h3{font-family:'Barlow Condensed',sans-serif;font-size:1.9rem;font-weight:800;color:#fff;margin-bottom:9px;position:relative;text-transform:uppercase}
+.detail-cta p{color:rgba(255,255,255,.52);font-size:.92rem;margin-bottom:24px;position:relative}
+.btn-detail-cta{display:inline-flex;align-items:center;gap:8px;padding:13px 34px;background:var(--gold);color:var(--navy);font-size:.86rem;font-weight:800;border-radius:6px;text-transform:uppercase;letter-spacing:.5px;cursor:pointer;border:none;font-family:'DM Sans',sans-serif;transition:all .25s;position:relative}
+.btn-detail-cta:hover{background:var(--gold-light);transform:translateY(-3px)}
+
+.related{margin-top:50px}
+.related h2{font-family:'Barlow Condensed',sans-serif;font-size:1.6rem;font-weight:800;color:var(--navy);margin-bottom:22px;text-transform:uppercase}
+.related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.rel-card{background:var(--off);border:1px solid var(--gl);border-radius:10px;overflow:hidden;cursor:pointer;transition:all .3s}
+.rel-card:hover{transform:translateY(-4px);box-shadow:var(--sh);border-color:rgba(232,160,32,.3)}
+.rel-img{height:115px;overflow:hidden}
+.rel-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.rel-card:hover .rel-img img{transform:scale(1.05)}
+.rel-body{padding:12px 14px}
+.rel-body h4{font-family:'Barlow Condensed',sans-serif;font-size:.9rem;font-weight:700;color:var(--navy);margin-bottom:3px;text-transform:uppercase}
+.rel-body p{font-size:.75rem;color:var(--gray)}
+
+/* ANIMATIONS */
+.reveal{opacity:0;transform:translateY(22px);transition:all .65s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}.reveal-delay-4{transition-delay:.4s}
+
+/* FLOAT */
+#wa{position:fixed;bottom:26px;right:26px;z-index:999;width:52px;height:52px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;box-shadow:0 6px 20px rgba(37,211,102,.4);transition:transform .2s}
+#wa:hover{transform:scale(1.1)}
+#btt{position:fixed;bottom:26px;left:26px;z-index:999;width:42px;height:42px;background:var(--navy);border:2px solid var(--gold);border-radius:7px;display:none;align-items:center;justify-content:center;font-size:1rem;color:var(--gold);cursor:pointer;transition:all .2s}
+#btt:hover{background:var(--gold);color:var(--navy)}
+
+/* RESPONSIVE */
+@media(max-width:1100px){
+  .hero-inner{grid-template-columns:1fr}
+  .hero-img-panel{max-width:480px;margin:auto}
+  .about-grid{grid-template-columns:1fr;gap:40px}
+  .why-grid{grid-template-columns:1fr}.why-img-wrap{display:none}
+  .contact-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:28px}
+  .process-steps{grid-template-columns:repeat(3,1fr)}.process-steps::before{display:none}
+  .metrics-inner{grid-template-columns:repeat(3,1fr)}
+  .ind-grid{grid-template-columns:repeat(2,1fr)}
+  .svc-intro-row{display:none !important;visibility:hidden;height:0;margin:0;padding:0}
+  .detail-main-grid{grid-template-columns:1fr}
+  .detail-gallery{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .detail-gallery img:first-child{grid-row:auto;height:200px}
+  .related-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  .hero{min-height:15vh}
+  .hero-inner{padding:5px 22px;gap:10px}
+  .hero-tag{font-size:.65rem;padding:5px 14px;margin-bottom:16px}
+  .hero h1{font-size:clamp(2rem,5vw,2.8rem);line-height:1.2;margin-bottom:14px;font-weight:800}
+  .hero-desc{font-size:.88rem;color:rgba(255,255,255,.88);line-height:1.7;margin-bottom:12px;max-width:100%}
+  .hero-cert{font-size:.76rem;color:rgba(255,255,255,.65);margin-bottom:20px;line-height:1.6}
+  .hero-btns{gap:10px}
+  .btn-primary,.btn-secondary{font-size:.8rem;padding:11px 20px}
+  .hero-stats{grid-template-columns:repeat(2,1fr);margin-top:24px;gap:12px}
+  .stat{padding:14px 10px;text-align:center}
+  .stat-num{font-size:1.6rem;line-height:1}
+  .stat-label{font-size:.65rem;margin-top:4px}
+  .hero-img-panel{display:none}
+  .topbar{padding:6px 0}
+  .topbar .inner{flex-direction:column;gap:6px;align-items:stretch}
+  .topbar a{font-size:.7rem;color:rgba(255,255,255,.8)}
+  .topbar-right{display:flex !important;flex-direction:row !important;gap:14px !important;width:100%;justify-content:flex-start}
+  .topbar-right span{font-size:.7rem;gap:3px;white-space:nowrap;flex-shrink:0}
+  .addr-full{display:none !important}
+  .addr-short{display:inline !important}
+  nav .nav-item,.btn-quote{display:none}
+  .hamburger{display:flex}
+  .detail-back-btn{font-size:1rem;padding:2px 8px 2px 20px;margin-right:0}
+  .detail-logo-name{font-size:1rem}
+  .detail-logo-sub{font-size:.55rem}
+  .detail-hamburger{display:none}
+  .detail-nav-close{display:block}
+  .detail-nav{display:none;position:fixed;inset:0;background:var(--white);z-index:9998;flex-direction:column;padding:80px 30px 30px;overflow-y:auto;align-items:center}
+  .detail-nav.open{display:flex}
+  .detail-nav a,.detail-nav button.detail-btn-quote{display:block;padding:13px 0;font-size:.95rem;font-weight:700;color:var(--text);border-bottom:1px solid var(--gl);text-transform:uppercase;letter-spacing:.5px;text-align:center;width:100%;max-width:300px;border:none;background:none;font-family:inherit;cursor:pointer}
+  .detail-nav a:hover,.detail-nav button:hover{color:var(--gold)}
+  .detail-nav button.detail-btn-quote{color:var(--gold);margin-top:8px;padding:15px 0;font-weight:800;letter-spacing:.8px}
+  .detail-nav-drop{display:none}
+  .detail-nav-item{width:100%;text-align:center}
+  .detail-nav-item.open .detail-nav-drop{display:block;background:var(--off);padding:10px 0;margin-top:8px}
+  .detail-nav-drop{border-top:1px solid var(--gl);border-bottom:1px solid var(--gl)}
+  .detail-nav-drop a{padding:8px 0;border:none;font-size:.82rem;display:block;width:100%}
+  .detail-nav-drop a:hover{color:var(--gold)}
+  .detail-nav-item > a{display:flex;justify-content:space-between;align-items:center}
+  .footer-grid{grid-template-columns:1fr}
+  .footer-bottom-inner{flex-direction:column;text-align:center}
+  .form-row{grid-template-columns:1fr}
+  .process-steps{grid-template-columns:repeat(2,1fr)}
+  .ind-grid{grid-template-columns:repeat(2,1fr)}
+  .cta-inner{flex-direction:column;text-align:center}
+  .metrics-inner{grid-template-columns:repeat(2,1fr)}
+  .detail-hero{height:320px}.detail-hero-content{padding:24px}
+  .detail-body{padding:36px 20px}
+  .detail-gallery{grid-template-columns:repeat(2,1fr);grid-template-rows:auto;gap:10px;margin-top:28px}
+  .detail-gallery img{height:180px;border-radius:8px}
+  .detail-gallery img:first-child{grid-row:auto;height:180px}
+  .detail-gallery img:nth-child(odd):last-child{grid-column:1/-1;height:200px}
+  .related-grid{grid-template-columns:1fr}
+  .detail-cta{padding:30px 20px}
+  .footer-mid-inner{flex-direction:column;align-items:flex-start;gap:10px}
+  .about-single-img{height:280px}
+  .topbar .inner,.detail-topbar .inner{flex-direction:column;gap:6px;align-items:stretch}
+  .topbar a,.detail-topbar a{font-size:.7rem;color:rgba(255,255,255,.8)}
+  .topbar-right,.detail-topbar-right{display:flex !important;flex-direction:row !important;gap:14px !important;width:100%;justify-content:flex-start}
+  .topbar-right span,.detail-topbar-right span{font-size:.7rem;gap:3px;white-space:nowrap;flex-shrink:0}
+  .footer-contact-mini{display:flex;flex-direction:column;gap:8px}
+  .footer-contact-mini a{margin-right:0}
+  .contact-grid > :first-child{order:2}
+  .contact-grid > :last-child{order:1}
+  .cards-grid{grid-template-columns:repeat(2,1fr);gap:14px}
+  .card-img{height:200px}
+  .card-body{padding:14px}
+  .svc-card h3{font-size:1rem}
+  .svc-card p{font-size:.8rem}
+  .contact-item h4{font-size:.85rem}
+  .contact-item p,.contact-item a{font-size:.76rem}
+  .contact-form{padding:24px}
+  .contact-form h3{font-size:1.2rem;margin-bottom:4px}
+  .contact-form .sub{font-size:.75rem;margin-bottom:16px}
+  .form-group label{font-size:.65rem;margin-bottom:4px}
+  .form-group input,.form-group select,.form-group textarea{font-size:.8rem;padding:9px 12px}
+  .form-group textarea{min-height:80px}
+  .btn-submit{font-size:.8rem;padding:12px}
+}
+</style>
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div id="preloader">
+  <div class="pre-logo">SKT <span>Innovations</span></div>
+  <div class="pre-bar"><div class="pre-fill"></div></div>
+</div>
+
+<!-- ═══ SERVICE DETAIL PAGE ═══ -->
+<div id="detail-page">
+  <div class="detail-topbar">
+    <div class="inner">
+      <a href="#" onclick="goHome();return false" class="topbar-address">
+        <span class="addr-full">📍 SKT Innovations Pvt Ltd, Lalupuram, Etukuru, Guntur, Andhra Pradesh – 522 017</span>
+        <span class="addr-short" style="display:none">📍 SKT Innovations Pvt Ltd, Guntur, Andhra Pradesh – 522 017</span>
+      </a>
+      <div class="detail-topbar-right">
+        <span><a href="tel:9963639252">📞 +91 99636 39252</a></span>
+        <span><a href="mailto:info.sktinnovationspvtltd@gmail.com">✉ info.sktinnovationspvtltd@gmail.com</a></span>
+      </div>
+    </div>
+  </div>
+  <div class="detail-header">
+    <div class="detail-header-inner">
+      <button class="detail-back-btn" onclick="backToService()">←</button>
+      <div class="detail-logo" onclick="goHome()">
+        <div class="detail-logo-icon">SKT</div>
+        <div>
+          <div class="detail-logo-name">SKT Innovations Pvt Ltd</div>
+          <div class="detail-logo-sub">Engineering & Technology</div>
+        </div>
+      </div>
+      <div class="detail-hamburger" onclick="toggleDetailMenu()"><span></span><span></span><span></span></div>
+      <nav class="detail-nav">
+        <button class="detail-nav-close" onclick="toggleDetailMenu()">✕</button>
+        <div class="detail-nav-item"><a href="#" class="detail-nav-link" onclick="goHome();return false">Home</a></div>
+        <div class="detail-nav-item">
+          <a class="detail-nav-link" onclick="toggleDetailDropdown(event)">Mechanical <span style="font-size:.55rem;color:var(--gray)">▾</span></a>
+          <div class="detail-nav-drop">
+            <a href="#" onclick="closeDetailGoToCard('svc-3d-modelling');return false"><span class="dot"></span>3D Modelling & 2D Drafting</a>
+            <a href="#" onclick="closeDetailGoToCard('svc-sheet-metal');return false"><span class="dot"></span>Sheet Metal Design</a>
+            <a href="#" onclick="closeDetailGoToCard('svc-product-dev');return false"><span class="dot"></span>New Product Development</a>
+            <a href="#" onclick="closeDetailGoToCard('svc-reverse-eng');return false"><span class="dot"></span>Reverse Engineering</a>
+            <a href="#" onclick="closeDetailGoToCard('svc-digitization');return false"><span class="dot"></span>Digitization (2D & 3D)</a>
+            <a href="#" onclick="closeDetailGoToCard('svc-cad-auto');return false"><span class="dot"></span>CAD Automation</a>
+            <a href="#" onclick="closeDetailGoToCard('svc-plant-eng');return false"><span class="dot"></span>Plant Engineering</a>
+            <a href="#" onclick="closeDetailGoToCard('svc-structural');return false"><span class="dot"></span>Structural Engineering</a>
+            <a href="#" onclick="closeDetailGoToCard('svc-bim');return false"><span class="dot"></span>BIM Services</a>
+            <a href="#" onclick="closeDetailGoToCard('svc-cad-ams');return false"><span class="dot"></span>CAD AMS Services</a>
+            <a href="#" onclick="closeDetailGoToCard('svc-mech-drawings');return false"><span class="dot"></span>Mechanical Drawings</a>
+            <a href="#" onclick="closeDetailGoToCard('svc-tolerance');return false"><span class="dot"></span>Tolerance & GD&T</a>
+          </div>
+        </div>
+        <div class="detail-nav-item">
+          <a class="detail-nav-link" onclick="toggleDetailDropdown(event)">Software <span style="font-size:.55rem;color:var(--gray)">▾</span></a>
+          <div class="detail-nav-drop">
+            <a href="#" onclick="closeDetailGoToCard('svc-web-apps');return false"><span class="dot"></span>Web Applications</a>
+            <a href="#" onclick="closeDetailGoToCard('svc-mobile-apps');return false"><span class="dot"></span>Mobile Apps (iOS & Android)</a>
+            <a href="#" onclick="closeDetailGoToCard('svc-custom-sw');return false"><span class="dot"></span>Custom Software Dev</a>
+            <a href="#" onclick="closeDetailGoToCard('svc-erp-crm');return false"><span class="dot"></span>ERP / CRM Solutions</a>
+            <a href="#" onclick="closeDetailGoToCard('svc-ui-ux');return false"><span class="dot"></span>UI/UX Design</a>
+            <a href="#" onclick="closeDetailGoToCard('svc-api');return false"><span class="dot"></span>API Integration</a>
+            <a href="#" onclick="closeDetailGoToCard('svc-cloud');return false"><span class="dot"></span>Cloud Solutions</a>
+          </div>
+        </div>
+        <div class="detail-nav-item"><a href="#" class="detail-nav-link" onclick="closeDetailGoToSection('process');return false">Process</a></div>
+        <div class="detail-nav-item"><a href="#" class="detail-nav-link" onclick="closeDetailGoToSection('about');return false">About</a></div>
+        <div class="detail-nav-item"><a href="#" class="detail-nav-link" onclick="closeDetailGoToSection('contact');return false">Contact</a></div>
+        <button class="detail-btn-quote" onclick="closeDetailGoToSection('contact')">Get a Quote</button>
+      </nav>
+    </div>
+  </div>
+  <div id="detail-content"></div>
+</div>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="inner">
+    <a href="https://www.google.com/maps?q=SKT+Innovations+Private+Limited" target="_blank" class="topbar-address">
+      <span class="addr-full">📍 SKT Innovations Pvt Ltd, Lalupuram, Etukuru, Guntur, Andhra Pradesh – 522 017</span>
+      <span class="addr-short" style="display:none">📍 SKT Innovations Pvt Ltd, Guntur, Andhra Pradesh – 522 017</span>
+    </a>
+    <div class="topbar-right">
+      <span><a href="tel:9963639252">📞 +91 99636 39252</a></span>
+      <span><a href="mailto:info.sktinnovationspvtltd@gmail.com">✉ info.sktinnovationspvtltd@gmail.com</a></span>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a class="logo" href="#home" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">
+      <div class="logo-icon">SKT</div>
+      <div>
+        <div class="logo-name">SKT Innovations Pvt Ltd</div>
+        <div class="logo-sub">Engineering & Technology</div>
+      </div>
+    </a>
+    <nav>
+      <div class="nav-item"><a href="#home" class="nav-link active" onclick="goHome();return false">Home</a></div>
+      <div class="nav-item">
+        <button class="nav-link">Mechanical <span class="nav-arrow">▾</span></button>
+        <div class="dropdown">
+          <a href="#" onclick="scrollToCard('svc-3d-modelling');return false"><span class="dot"></span>3D Modelling & 2D Drafting</a>
+          <a href="#" onclick="scrollToCard('svc-sheet-metal');return false"><span class="dot"></span>Sheet Metal Design</a>
+          <a href="#" onclick="scrollToCard('svc-product-dev');return false"><span class="dot"></span>New Product Development</a>
+          <a href="#" onclick="scrollToCard('svc-reverse-eng');return false"><span class="dot"></span>Reverse Engineering</a>
+          <a href="#" onclick="scrollToCard('svc-digitization');return false"><span class="dot"></span>Digitization (2D & 3D)</a>
+          <a href="#" onclick="scrollToCard('svc-cad-auto');return false"><span class="dot"></span>CAD Automation</a>
+          <a href="#" onclick="scrollToCard('svc-plant-eng');return false"><span class="dot"></span>Plant Engineering</a>
+          <a href="#" onclick="scrollToCard('svc-structural');return false"><span class="dot"></span>Structural Engineering</a>
+          <a href="#" onclick="scrollToCard('svc-bim');return false"><span class="dot"></span>BIM Services</a>
+          <a href="#" onclick="scrollToCard('svc-cad-ams');return false"><span class="dot"></span>CAD AMS Services</a>
+          <a href="#" onclick="scrollToCard('svc-mech-drawings');return false"><span class="dot"></span>Mechanical Drawings</a>
+          <a href="#" onclick="scrollToCard('svc-tolerance');return false"><span class="dot"></span>Tolerance & GD&T</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <button class="nav-link">Software <span class="nav-arrow">▾</span></button>
+        <div class="dropdown">
+          <a href="#" onclick="scrollToCard('svc-web-apps');return false"><span class="dot"></span>Web Applications</a>
+          <a href="#" onclick="scrollToCard('svc-mobile-apps');return false"><span class="dot"></span>Mobile Apps (iOS & Android)</a>
+          <a href="#" onclick="scrollToCard('svc-custom-sw');return false"><span class="dot"></span>Custom Software Dev</a>
+          <a href="#" onclick="scrollToCard('svc-erp-crm');return false"><span class="dot"></span>ERP / CRM Solutions</a>
+          <a href="#" onclick="scrollToCard('svc-ui-ux');return false"><span class="dot"></span>UI/UX Design</a>
+          <a href="#" onclick="scrollToCard('svc-api');return false"><span class="dot"></span>API Integration</a>
+          <a href="#" onclick="scrollToCard('svc-cloud');return false"><span class="dot"></span>Cloud Solutions</a>
+          <a href="#" onclick="scrollToCard('svc-cybersec');return false"><span class="dot"></span>Cybersecurity & QA</a>
+        </div>
+      </div>
+      <div class="nav-item"><a href="#industries" class="nav-link" onclick="scrollToSection('industries');return false">Industries</a></div>
+      <div class="nav-item"><a href="#process" class="nav-link" onclick="scrollToSection('process');return false">Process</a></div>
+      <div class="nav-item"><a href="#about" class="nav-link" onclick="scrollToSection('about');return false">About</a></div>
+      <div class="nav-item"><a href="#contact" class="nav-link" onclick="scrollToSection('contact');return false">Contact</a></div>
+      <button class="btn-quote" onclick="scrollToSection('contact')">Get a Quote</button>
+    </nav>
+    <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+  </div>
+</header>
+
+<!-- MOBILE NAV -->
+<nav class="mobile-nav" id="mobileNav">
+  <button class="mob-close" onclick="toggleMenu()">✕</button>
+  <a href="#home" onclick="toggleMenu();goHome();return false">Home</a>
+  <a href="#" onclick="toggleMenu();scrollToSection('mechanical-section');return false">Mechanical Engineering</a>
+  <a href="#" onclick="toggleMenu();scrollToSection('software-section');return false">Software Development</a>
+  <a href="#" onclick="toggleMenu();scrollToSection('industries');return false">Industries</a>
+  <a href="#" onclick="toggleMenu();scrollToSection('process');return false">Our Process</a>
+  <a href="#" onclick="toggleMenu();scrollToSection('about');return false">About</a>
+  <a href="#" onclick="toggleMenu();scrollToSection('contact');return false">Contact Us</a>
+  <a href="#" onclick="toggleMenu();scrollToSection('contact');return false" style="color:var(--gold);margin-top:18px;font-weight:800">→ Get a Free Quote</a>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <img
+      src="assets/Heroimg.jpg"
+      alt="Industry 4.0 Robotics and AI Interface"
+      fetchpriority="high"
+    >
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-tag">Est. 2025 · Guntur, Andhra Pradesh</div>
+      <h1>Expert Engineering<br>&amp; Technology<br><em>Solutions</em></h1>
+      <p class="hero-desc">
+        SKT Innovations delivers precision-driven Mechanical Engineering and cutting-edge Software solutions under one roof — from CAD design to full-stack applications.
+      </p>
+      <p class="hero-cert">ISO Quality Standards &nbsp;|&nbsp; NDA Protected &nbsp;|&nbsp; On-Time Delivery &nbsp;|&nbsp; Global Clients</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-primary" onclick="scrollToSection('contact');return false">🚀 Start Your Project</a>
+        <a href="#" class="btn-secondary" onclick="scrollToSection('mechanical-section');return false">Explore Services ↓</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">13+</div><div class="stat-label">Mechanical Services</div></div>
+        <div class="stat"><div class="stat-num">8+</div><div class="stat-label">Software Services</div></div>
+        <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Satisfaction</div></div>
+        <div class="stat"><div class="stat-num">ISO</div><div class="stat-label">Certified Quality</div></div>
+      </div>
+    </div>
+
+    <!-- RIGHT panel — CHANGED: All 3 images replaced with relevant engineering work images -->
+    <div class="hero-img-panel">
+      <div class="hero-img-badges">
+        <span class="hero-badge-pill">⚙️ CAD & Design</span>
+        <span class="hero-badge-pill">💻 Full-Stack</span>
+      </div>
+      <div class="hero-right-stack">
+        <!-- MAIN IMAGE CHANGED: Blueprint/technical drawing review — professional engineering workspace -->
+        <div class="hero-img-main">
+          <img src="https://images.unsplash.com/photo-1598520106830-8c45c2035460?w=900&q=90&auto=format&fit=crop" alt="CAD Engineering Workspace">
+          <div class="hero-img-caption">
+            <h3>Precision Engineering Excellence</h3>
+            <p>From concept to production — delivered on time, every time.</p>
+          </div>
+        </div>
+        <div class="hero-mini-grid">
+          <!-- MINI 1 CHANGED: Blueprint/technical drawing on table -->
+          <div class="hero-mini-img">
+            <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=400&q=85&auto=format&fit=crop" alt="CAD Drafting">
+            <div class="hero-mini-label">⚙️ CAD Drafting</div>
+          </div>
+          <!-- MINI 2 CHANGED: Mechanical engineering / manufacturing work -->
+          <div class="hero-mini-img">
+            <img src="assets/Hero_3.jpg" alt="Software Development">
+            <div class="hero-mini-label">💻 Software Dev</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="inner">
+    <div class="trust-item"><div class="trust-icon">✅</div><div class="trust-text">ISO Quality Standards</div></div>
+    <div class="trust-item"><div class="trust-icon">⚡</div><div class="trust-text">On-Time Delivery</div></div>
+    <div class="trust-item"><div class="trust-icon">🔒</div><div class="trust-text">NDA Protected</div></div>
+    <div class="trust-item"><div class="trust-icon">🌍</div><div class="trust-text">Global Clients</div></div>
+    <div class="trust-item"><div class="trust-icon">🏆</div><div class="trust-text">Expert Team</div></div>
+  </div>
+</div>
+
+<!-- ═══ ABOUT ═══ -->
+<section class="about-section" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-left reveal">
+        <span class="section-tag">About SKT Innovations</span>
+        <h2>We Provide <span>All Types</span> of Engineering &amp; Tech Solutions</h2>
+        <div class="divider" style="margin-bottom:22px"></div>
+        <p>We provide professional <strong>mechanical engineering and software development services</strong> for industrial, commercial, and infrastructure projects. Our experienced team delivers accurate CAD designs, detailed mechanical drawings and robust digital solutions that support development, coordination, and execution.</p>
+        <p>Every project is reviewed for accuracy and aligned with your specific requirements. Supporting global teams with dedicated resources, we ensure consistent quality, reliable turnaround, and clear documentation you can build on.</p>
+        <div class="about-points">
+          <div class="about-point">
+            <div class="about-point-icon">⚙️</div>
+            <div>
+              <h5>Mechanical Engineering</h5>
+              <p>BIM Modeling, CAD Drafting, Mechanical Drawings, Product Development, Structural & Plant Engineering</p>
+            </div>
+          </div>
+          <div class="about-point">
+            <div class="about-point-icon">💻</div>
+            <div>
+              <h5>Software Development</h5>
+              <p>Web Apps, Mobile Apps, ERP/CRM, Cloud Solutions & API Integration</p>
+            </div>
+          </div>
+          <div class="about-point">
+            <div class="about-point-icon">🏆</div>
+            <div>
+              <h5>Quality & Delivery</h5>
+              <p>ISO standards, NDA protected, on-time delivery with global client support</p>
+            </div>
+          </div>
+        </div>
+        <a href="#contact" class="about-btn" onclick="scrollToSection('contact');return false">📨 Contact Now</a>
+      </div>
+      <div class="about-right reveal reveal-delay-2">
+        <div class="about-single-img">
+          <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=900&q=88&auto=format&fit=crop" alt="Engineering and Software Development at SKT Innovations">
+          <div class="about-img-label">
+            <h4>⚙️ Mechanical + 💻 Software Engineering</h4>
+            <div class="pills">
+              <span class="pill">AutoCAD</span>
+              <span class="pill">SolidWorks</span>
+              <span class="pill">CATIA</span>
+              <span class="pill">React.js</span>
+              <span class="pill">Flutter</span>
+              <span class="pill">AWS</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MECHANICAL ENGINEERING ═══ -->
+<div id="mechanical-section" style="background:var(--off);padding:70px 0 60px">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:46px" class="reveal">
+      <span class="section-tag">⚙️ Mechanical Engineering</span>
+      <h2 class="section-title" style="margin-top:8px">Precision <span>Mechanical</span> Engineering Services</h2>
+      <div class="divider c"></div>
+      <p class="section-desc" style="margin:14px auto 0;text-align:center">From concept to production-ready designs, our mechanical engineering team delivers across the full product lifecycle using advanced CAD tools — SolidWorks, CATIA, NX, AutoCAD and more.</p>
+    </div>
+    <div class="svc-intro-row reveal">
+      <div>
+        <p style="font-size:.95rem;color:var(--gray);line-height:1.88;margin-bottom:16px">We provide professional <strong style="color:var(--navy)">mechanical engineering services</strong> for industrial, manufacturing, automotive, aerospace and construction projects. Our experienced engineers deliver accurate 3D models, 2D drawings and detailed mechanical documentation that support design development, coordination, and production execution.</p>
+        <p style="font-size:.95rem;color:var(--gray);line-height:1.88;margin-bottom:22px">Every project is reviewed for accuracy and aligned with your specific requirements. Supporting global engineering teams with dedicated CAD resources, we ensure consistent quality, reliable turnaround, and clear documentation you can build on.</p>
+        <a href="#contact" class="btn-primary" style="font-size:.82rem;padding:12px 22px;display:inline-flex" onclick="scrollToSection('contact');return false">Get a Free Quote →</a>
+      </div>
+      <div class="svc-intro-img">
+        <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=900&q=85&auto=format&fit=crop" alt="Mechanical Engineering">
+        <div class="svc-badge">⚙️ CAD & Design Experts</div>
+      </div>
+    </div>
+    <div class="cards-grid">
+      <div class="svc-card reveal" id="svc-3d-modelling"><div class="card-img"><img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=600&q=70" alt="3D Modelling"><div class="card-img-ov"></div></div><div class="card-body"><div class="card-icon">🏗️</div><h3>3D Modelling & 2D Drafting</h3><p>Precise 3D models and manufacturing-ready 2D drawings using SolidWorks, CATIA, NX, AutoCAD and more.</p><button class="card-learn" onclick="openDetail('3d-modelling')">Learn More →</button></div></div>
+
+      <div class="svc-card reveal reveal-delay-1" id="svc-mech-drawings"><div class="card-img"><img src="https://images.unsplash.com/photo-1565008447742-97f6f38c985c?w=600&q=70" alt="Mechanical Drawings"><div class="card-img-ov"></div></div><div class="card-body"><div class="card-icon">📏</div><h3>Mechanical Drawings</h3><p>Detailed component and part drawings with dimensions, tolerances, surface finish and material specifications.</p><button class="card-learn" onclick="openDetail('mech-drawings')">Learn More →</button></div></div>
+
+<div class="svc-card reveal reveal-delay-3" id="svc-tolerance"><div class="card-img"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=70" alt="Tolerance GDT"><div class="card-img-ov"></div></div><div class="card-body"><div class="card-icon">📐</div><h3>Tolerance & GD&T</h3><p>Geometric Dimensioning & Tolerancing studies, stack-up analysis and ASME Y14.5 compliant drawing annotations.</p><button class="card-learn" onclick="openDetail('tolerance')">Learn More →</button></div></div>
+
+      <div class="svc-card reveal" id="svc-product-dev"><div class="card-img"><img src="https://images.unsplash.com/photo-1565008447742-97f6f38c985c?w=600&q=70" alt="Product Dev"><div class="card-img-ov"></div></div><div class="card-body"><div class="card-icon">📦</div><h3>New Product Development</h3><p>End-to-end product design from ideation, prototyping, DFM analysis to production-ready designs.</p><button class="card-learn" onclick="openDetail('product-dev')">Learn More →</button></div></div>
+
+      <div class="svc-card reveal reveal-delay-1" id="svc-sheet-metal"><div class="card-img"><img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?w=600&q=70" alt="Sheet Metal"><div class="card-img-ov"></div></div><div class="card-body"><div class="card-icon">🔩</div><h3>Sheet Metal Design</h3><p>Flat patterns, bend allowances, tooling designs and complete sheet metal assemblies with GD&T.</p><button class="card-learn" onclick="openDetail('sheet-metal')">Learn More →</button></div></div>
+
+      <div class="svc-card reveal reveal-delay-2" id="svc-reverse-eng"><div class="card-img"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=70" alt="Reverse Eng"><div class="card-img-ov"></div></div><div class="card-body"><div class="card-icon">🔄</div><h3>Reverse Engineering</h3><p>Scan-to-CAD services, point cloud processing and recreating legacy parts with modern tolerances.</p><button class="card-learn" onclick="openDetail('reverse-eng')">Learn More →</button></div></div>
+
+      <div class="svc-card reveal reveal-delay-3" id="svc-digitization"><div class="card-img"><img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=600&q=70" alt="Digitization"><div class="card-img-ov"></div></div><div class="card-body"><div class="card-icon">🖥️</div><h3>Digitization (2D & 3D)</h3><p>Converting paper drawings and physical parts into accurate digital CAD models and drawings.</p><button class="card-learn" onclick="openDetail('digitization')">Learn More →</button></div></div>
+
+      <div class="svc-card reveal" id="svc-cad-auto"><div class="card-img"><img src="https://images.unsplash.com/photo-1605810230434-7631ac76ec81?w=600&q=70" alt="CAD Auto"><div class="card-img-ov"></div></div><div class="card-body"><div class="card-icon">⚡</div><h3>CAD Automation</h3><p>Custom macros, design automation scripts and parametric templates to accelerate your workflow.</p><button class="card-learn" onclick="openDetail('cad-auto')">Learn More →</button></div></div>
+
+      <div class="svc-card reveal reveal-delay-1" id="svc-plant-eng"><div class="card-img"><img src="https://images.unsplash.com/photo-1567361808960-dec9cb578182?w=600&q=70" alt="Plant Eng"><div class="card-img-ov"></div></div><div class="card-body"><div class="card-icon">🏭</div><h3>Plant Engineering</h3><p>Plant layout, piping & instrumentation diagrams, equipment layouts and facility engineering support.</p><button class="card-learn" onclick="openDetail('plant-eng')">Learn More →</button></div></div>
+
+      <div class="svc-card reveal reveal-delay-2" id="svc-structural"><div class="card-img"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&q=70" alt="Structural"><div class="card-img-ov"></div></div><div class="card-body"><div class="card-icon">🏗️</div><h3>Structural Engineering</h3><p>Structural analysis, steel detailing, rebar modeling and connection design for construction projects.</p><button class="card-learn" onclick="openDetail('structural')">Learn More →</button></div></div>
+
+      <div class="svc-card reveal reveal-delay-3" id="svc-bim"><div class="card-img"><img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=600&q=70" alt="BIM"><div class="card-img-ov"></div></div><div class="card-body"><div class="card-icon">🏢</div><h3>BIM Services</h3><p>Building Information Modeling for architectural, structural and MEP coordination across all LOD levels.</p><button class="card-learn" onclick="openDetail('bim')">Learn More →</button></div></div>
+
+      <div class="svc-card reveal" id="svc-cad-ams"><div class="card-img"><img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=600&q=70" alt="CAD AMS"><div class="card-img-ov"></div></div><div class="card-body"><div class="card-icon">🛠️</div><h3>CAD AMS Services</h3><p>Application management, CAD data management, PDM/PLM support and 24/7 technical assistance.</p><button class="card-learn" onclick="openDetail('cad-ams')">Learn More →</button></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SOFTWARE DEVELOPMENT ═══ -->
+<div id="software-section" style="background:#f0f2f5;padding:70px 0 60px">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:46px" class="reveal">
+      <span class="section-tag">💻 Software Development</span>
+      <h2 class="section-title" style="margin-top:8px">Cutting-Edge <span>Digital</span> Solutions</h2>
+      <div class="divider c"></div>
+      <p class="section-desc" style="margin:14px auto 0;text-align:center">We build robust, scalable and beautiful digital products — from enterprise web applications to consumer mobile apps, using the latest modern tech stack. Our agile approach ensures quality at every stage.</p>
+    </div>
+    <div class="svc-intro-row reveal">
+      <div>
+        <p style="font-size:.95rem;color:var(--gray);line-height:1.88;margin-bottom:16px">We provide end-to-end <strong style="color:var(--navy)">software development services</strong> for startups, SMEs and enterprises. Our full-stack team delivers web apps, mobile apps, ERP solutions and cloud infrastructure with clean architecture and exceptional UX.</p>
+        <p style="font-size:.95rem;color:var(--gray);line-height:1.88;margin-bottom:22px">Every product is engineered for performance, security and scalability. We work alongside your team or operate as your complete outsourced technology partner, supporting you from concept through to launch and beyond.</p>
+        <a href="#contact" class="btn-primary" style="font-size:.82rem;padding:12px 22px;display:inline-flex" onclick="scrollToSection('contact');return false">Get a Free Quote →</a>
+      </div>
+      <div class="svc-intro-img">
+        <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=900&q=85&auto=format&fit=crop" alt="Software Development">
+        <div class="svc-badge">💻 Full-Stack Experts</div>
+      </div>
+    </div>
+    <div class="cards-grid sw-light">
+      <div class="svc-card reveal" id="svc-web-apps"><div class="card-img"><img src="https://images.unsplash.com/photo-1547658719-da2b51169166?w=600&q=70" alt="Web Apps"><div class="card-img-ov"></div></div><div class="card-body"><div class="card-icon">🌐</div><h3>Web Application Development</h3><p>Full-stack web apps using React, Next.js, Node.js, Django and modern frameworks with clean UX.</p><button class="card-learn" onclick="openDetail('web-apps')">Learn More →</button></div></div>
+
+      <div class="svc-card reveal reveal-delay-1" id="svc-mobile-apps"><div class="card-img"><img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=600&q=70" alt="Mobile Apps"><div class="card-img-ov"></div></div><div class="card-body"><div class="card-icon">📱</div><h3>Mobile App Development</h3><p>Cross-platform iOS and Android apps using Flutter, React Native with native performance.</p><button class="card-learn" onclick="openDetail('mobile-apps')">Learn More →</button></div></div>
+
+      <div class="svc-card reveal reveal-delay-2" id="svc-custom-sw"><div class="card-img"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&q=70" alt="Custom Software"><div class="card-img-ov"></div></div><div class="card-body"><div class="card-icon">🏢</div><h3>Custom Software Development</h3><p>Tailor-made business software including workflow automation, dashboards and portals.</p><button class="card-learn" onclick="openDetail('custom-sw')">Learn More →</button></div></div>
+
+      <div class="svc-card reveal reveal-delay-3" id="svc-erp-crm"><div class="card-img"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&q=70" alt="ERP CRM"><div class="card-img-ov"></div></div><div class="card-body"><div class="card-icon">📊</div><h3>ERP / CRM Solutions</h3><p>Custom ERP and CRM implementations for manufacturing, retail and service industries.</p><button class="card-learn" onclick="openDetail('erp-crm')">Learn More →</button></div></div>
+
+      <div class="svc-card reveal" id="svc-ui-ux"><div class="card-img"><img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=600&q=70" alt="UI UX"><div class="card-img-ov"></div></div><div class="card-body"><div class="card-icon">🎨</div><h3>UI/UX Design</h3><p>User-centered design, wireframing, prototyping and design systems using Figma and modern tools.</p><button class="card-learn" onclick="openDetail('ui-ux')">Learn More →</button></div></div>
+
+      <div class="svc-card reveal reveal-delay-1" id="svc-cloud"><div class="card-img"><img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=600&q=70" alt="Cloud"><div class="card-img-ov"></div></div><div class="card-body"><div class="card-icon">☁️</div><h3>Cloud Solutions</h3><p>AWS, Azure and GCP deployments, CI/CD pipelines, containerization with Docker and Kubernetes.</p><button class="card-learn" onclick="openDetail('cloud')">Learn More →</button></div></div>
+
+      <div class="svc-card reveal reveal-delay-2" id="svc-api"><div class="card-img"><img src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=600&q=70" alt="API"><div class="card-img-ov"></div></div><div class="card-body"><div class="card-icon">🔗</div><h3>API Development & Integration</h3><p>RESTful and GraphQL APIs, third-party integrations and microservices architecture.</p><button class="card-learn" onclick="openDetail('api')">Learn More →</button></div></div>
+
+      <div class="svc-card reveal reveal-delay-3" id="svc-cybersec"><div class="card-img"><img src="https://images.unsplash.com/photo-1563206767-5b18f218e8de?w=600&q=70" alt="Cybersec"><div class="card-img-ov"></div></div><div class="card-body"><div class="card-icon">🔒</div><h3>Cybersecurity & QA</h3><p>Security audits, penetration testing, automated test suites and continuous quality assurance.</p><button class="card-learn" onclick="openDetail('cybersec')">Learn More →</button></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- METRICS -->
+<div class="metrics-bar">
+  <div class="metrics-inner">
+    <div class="metric-item"><div class="metric-num">13+</div><div class="metric-label">Mechanical Services</div></div>
+    <div class="metric-item"><div class="metric-num">8+</div><div class="metric-label">Software Services</div></div>
+    <div class="metric-item"><div class="metric-num">100%</div><div class="metric-label">On-Time Delivery</div></div>
+    <div class="metric-item"><div class="metric-num">ISO</div><div class="metric-label">Quality Standards</div></div>
+    <div class="metric-item"><div class="metric-num">NDA</div><div class="metric-label">Data Protection</div></div>
+  </div>
+</div>
+
+<!-- WHY US -->
+<section class="why-section">
+  <div class="container">
+    <div class="why-grid">
+      <div class="why-img-wrap">
+        <div class="why-main-img"><img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=800&q=85" alt="Team"></div>
+        <div class="why-badge"><div class="num">2025</div><div class="lbl">Est. in<br>Guntur, AP</div></div>
+      </div>
+      <div>
+        <div><span class="section-tag">Why SKT Innovations</span>
+          <h2 class="section-title white" style="margin-top:8px">Your Trusted <span>Engineering</span> Partner</h2>
+          <div class="divider"></div>
+        </div>
+        <div class="features-list">
+          <div class="feature-item reveal"><div class="feature-num">01</div><div><h4>Dual-Domain Expertise</h4><p>Rare combination of Mechanical Engineering and Software Development under one roof — seamless integration for Industry 4.0 projects.</p></div></div>
+          <div class="feature-item reveal reveal-delay-1"><div class="feature-num">02</div><div><h4>Experienced & Dedicated Team</h4><p>Deep domain expertise across leading CAD platforms, programming languages and project management methodologies.</p></div></div>
+          <div class="feature-item reveal reveal-delay-2"><div class="feature-num">03</div><div><h4>Client-First Approach</h4><p>We listen carefully, understand your requirements thoroughly, and deliver solutions that exceed expectations within budget and timeline.</p></div></div>
+          <div class="feature-item reveal reveal-delay-3"><div class="feature-num">04</div><div><h4>Quality & Precision</h4><p>Every deliverable goes through rigorous quality checks ensuring accuracy, compliance and production-readiness.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process-section" id="process">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:52px">
+      <span class="section-tag">How We Work</span>
+      <h2 class="section-title" style="margin-top:8px">Our <span>Proven</span> Process</h2>
+      <div class="divider c"></div>
+      <p class="section-desc" style="margin:14px auto 0;text-align:center">A transparent, structured approach that delivers consistent results on every engagement.</p>
+    </div>
+    <div class="process-steps">
+      <div class="process-step reveal"><div class="step-circle">01</div><h4>Discovery</h4><p>Understand requirements, goals, constraints and technical specs.</p></div>
+      <div class="process-step reveal reveal-delay-1"><div class="step-circle">02</div><h4>Planning</h4><p>Detailed project plan, timeline, resource allocation and risk assessment.</p></div>
+      <div class="process-step reveal reveal-delay-2"><div class="step-circle">03</div><h4>Design</h4><p>Wireframes, CAD models, architecture diagrams — validated with stakeholders.</p></div>
+      <div class="process-step reveal reveal-delay-3"><div class="step-circle">04</div><h4>Development</h4><p>Execute with precision — build, code, model, simulate and document.</p></div>
+      <div class="process-step reveal reveal-delay-4"><div class="step-circle">05</div><h4>Quality Check</h4><p>Rigorous review, testing and validation against all requirements.</p></div>
+      <div class="process-step reveal"><div class="step-circle">06</div><h4>Delivery</h4><p>On-time delivery with documentation, handover and post-delivery support.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- INDUSTRIES -->
+<section class="industries-section" id="industries">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:44px">
+      <span class="section-tag">Industries We Serve</span>
+      <h2 class="section-title" style="margin-top:8px">Across Every <span>Sector</span></h2>
+      <div class="divider c"></div>
+    </div>
+    <div class="ind-grid">
+      <div class="ind-card reveal"><div class="ind-img"><img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=400&q=70" alt="Manufacturing"></div><div class="ind-body"><span>🏭</span><p>Manufacturing</p></div></div>
+      <div class="ind-card reveal reveal-delay-1"><div class="ind-img"><img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=400&q=70" alt="Automotive"></div><div class="ind-body"><span>🚗</span><p>Automotive</p></div></div>
+      <div class="ind-card reveal reveal-delay-2"><div class="ind-img"><img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=400&q=70" alt="Aerospace"></div><div class="ind-body"><span>✈️</span><p>Aerospace</p></div></div>
+      <div class="ind-card reveal reveal-delay-3"><div class="ind-img"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=400&q=70" alt="Construction"></div><div class="ind-body"><span>🏗️</span><p>Construction</p></div></div>
+      <div class="ind-card reveal"><div class="ind-img"><img src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?w=400&q=70" alt="Energy"></div><div class="ind-body"><span>⚡</span><p>Energy</p></div></div>
+      <div class="ind-card reveal reveal-delay-1"><div class="ind-img"><img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=400&q=70" alt="Healthcare"></div><div class="ind-body"><span>🏥</span><p>Healthcare</p></div></div>
+      <div class="ind-card reveal reveal-delay-2"><div class="ind-img"><img src="https://images.unsplash.com/photo-1557821552-17105176677c?w=400&q=70" alt="E-Commerce"></div><div class="ind-body"><span>🛒</span><p>E-Commerce</p></div></div>
+      <div class="ind-card reveal reveal-delay-3"><div class="ind-img"><img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=400&q=70" alt="Finance"></div><div class="ind-body"><span>🏦</span><p>Finance & BFSI</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TECH -->
+<section class="tech-section">
+  <div class="container" style="text-align:center">
+    <span class="section-tag">Tools & Technologies</span>
+    <h2 class="section-title white" style="margin-top:8px">Powered by <span>Best-in-Class</span> Tech</h2>
+    <div class="divider c"></div>
+  </div>
+  <div class="tech-scroll-wrap">
+    <div class="tech-scroll">
+      <span class="tech-badge">SolidWorks</span><span class="tech-badge">AutoCAD</span><span class="tech-badge">CATIA</span><span class="tech-badge">Siemens NX</span><span class="tech-badge">ANSYS</span><span class="tech-badge">Revit</span><span class="tech-badge">Tekla</span><span class="tech-badge">Inventor</span><span class="tech-badge">ASME Y14.5</span><span class="tech-badge">GD&T</span><span class="tech-badge">React.js</span><span class="tech-badge">Next.js</span><span class="tech-badge">Node.js</span><span class="tech-badge">Python</span><span class="tech-badge">Flutter</span><span class="tech-badge">React Native</span><span class="tech-badge">Django</span><span class="tech-badge">FastAPI</span><span class="tech-badge">AWS</span><span class="tech-badge">Azure</span><span class="tech-badge">GCP</span><span class="tech-badge">Docker</span><span class="tech-badge">Kubernetes</span><span class="tech-badge">PostgreSQL</span><span class="tech-badge">MongoDB</span><span class="tech-badge">Figma</span>
+      <span class="tech-badge">SolidWorks</span><span class="tech-badge">AutoCAD</span><span class="tech-badge">CATIA</span><span class="tech-badge">Siemens NX</span><span class="tech-badge">ANSYS</span><span class="tech-badge">Revit</span><span class="tech-badge">Tekla</span><span class="tech-badge">Inventor</span><span class="tech-badge">ASME Y14.5</span><span class="tech-badge">GD&T</span><span class="tech-badge">React.js</span><span class="tech-badge">Next.js</span><span class="tech-badge">Node.js</span><span class="tech-badge">Python</span><span class="tech-badge">Flutter</span><span class="tech-badge">React Native</span><span class="tech-badge">Django</span><span class="tech-badge">FastAPI</span><span class="tech-badge">AWS</span><span class="tech-badge">Azure</span><span class="tech-badge">GCP</span><span class="tech-badge">Docker</span><span class="tech-badge">Kubernetes</span><span class="tech-badge">PostgreSQL</span><span class="tech-badge">MongoDB</span><span class="tech-badge">Figma</span>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-banner">
+  <div class="cta-inner">
+    <div class="cta-text"><h2>Ready to Start Your Project?</h2><p>Let's discuss how SKT Innovations can bring your idea to life — fast, precise and within budget.</p></div>
+    <a href="#contact" class="btn-cta" onclick="scrollToSection('contact');return false">📨 Get a Free Quote Today</a>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="container">
+    <div style="margin-bottom:46px">
+      <span class="section-tag">Contact Us</span>
+      <h2 class="section-title" style="margin-top:8px">Let's Build <span>Together</span></h2>
+      <div class="divider"></div>
+      <p class="section-desc" style="margin-top:12px">Have a project in mind? Reach out — our team responds within 24 hours.</p>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <div class="contact-item reveal"><div class="contact-icon">📍</div><div><h4>Office Address</h4><p>D.No. 7-171, Lalupuram, Near Ranga Bomma Center,<br>Etukuru, Guntur, Andhra Pradesh – 522 017</p></div></div>
+        <div class="contact-item reveal reveal-delay-1"><div class="contact-icon">📞</div><div><h4>Phone</h4><a href="tel:9963639252">+91 99636 39252</a></div></div>
+        <div class="contact-item reveal reveal-delay-2"><div class="contact-icon">✉️</div><div><h4>Email</h4><a href="mailto:info.sktinnovationspvtltd@gmail.com">info.sktinnovationspvtltd@gmail.com</a></div></div>
+        <div class="contact-item reveal reveal-delay-3"><div class="contact-icon">🏢</div><div><h4>Company Details</h4><p>SKT Innovations Private Limited<br><span style="font-family:monospace;font-size:.8rem;color:var(--gold)">CIN: U62099AP2025PTC121045</span></p></div></div>
+        <div class="contact-item reveal"><div class="contact-icon">🕐</div><div><h4>Business Hours</h4><p>Monday – Saturday: 9:00 AM – 7:00 PM<br>Sunday: By Appointment</p></div></div>
+        <div style="margin-top:18px" class="reveal"><img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?w=600&q=80" alt="Guntur" style="border-radius:11px;width:100%;height:170px;object-fit:cover;border:1px solid var(--gl)"></div>
+      </div>
+      <div class="contact-form reveal">
+        <h3>Send Us a Message</h3>
+        <p class="sub">Our team will respond within 24 hours with a tailored proposal.</p>
+        <form id="contact-form">
+          <div class="form-row"><div class="form-group"><label>Full Name *</label><input type="text" name="name" placeholder="Your Name" required></div><div class="form-group"><label>Email *</label><input type="email" name="email" placeholder="your@email.com" required></div></div>
+          <div class="form-row"><div class="form-group"><label>Phone</label><input type="tel" name="phone" placeholder="+91 XXXXX XXXXX"></div><div class="form-group"><label>Company</label><input type="text" name="company" placeholder="Your Company"></div></div>
+          <div class="form-group"><label>Service Required *</label>
+            <select name="service" required>
+              <option value="">-- Select a Service --</option>
+              <optgroup label="⚙️ Mechanical Engineering">
+                <option>3D Modelling & 2D Drafting</option>
+                <option>Mechanical Drawings</option>
+                <option>Assembly Drawings</option>
+                <option>Tolerance & GD&T</option>
+                <option>New Product Development</option>
+                <option>Sheet Metal Design</option>
+                <option>Reverse Engineering</option>
+                <option>Digitization (2D & 3D)</option>
+                <option>CAD Automation</option>
+                <option>Plant Engineering</option>
+                <option>BIM Services</option>
+                <option>Structural Engineering</option>
+                <option>CAD AMS Services</option>
+              </optgroup>
+              <optgroup label="💻 Software Development">
+                <option>Web Application Development</option>
+                <option>Mobile App Development</option>
+                <option>Custom Software Development</option>
+                <option>ERP / CRM Solutions</option>
+                <option>UI/UX Design</option>
+                <option>API Integration</option>
+                <option>Cloud Solutions</option>
+                <option>Cybersecurity & QA</option>
+              </optgroup>
+              <option>Multiple Services</option>
+              <option>Other / Consultation</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Project Details *</label><textarea name="message" placeholder="Describe your project requirements, timeline, budget range..." required></textarea></div>
+          <button type="submit" id="submitBtn" class="btn-submit">📨 Submit Enquiry</button>
+          <div id="form-success">✅ Thank you! We'll contact you within 24 hours.</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <div class="footer-brand-icon">SKT</div>
+            <div>
+              <div class="footer-brand-name">SKT Innovations Pvt Ltd</div>
+              <div class="footer-brand-sub">Engineering & Technology</div>
+            </div>
+          </div>
+          <p class="footer-desc">Delivering precision mechanical engineering and cutting-edge software solutions from Andhra Pradesh to the world. Your vision, our expertise — engineered for excellence.</p>
+          <div class="cin-badge">CIN: U62099AP2025PTC121045</div>
+          <div class="social-links">
+            <a href="mailto:info.sktinnovationspvtltd@gmail.com" class="social-link" title="Email">✉</a>
+            <a href="tel:9963639252" class="social-link" title="Call">📞</a>
+            <a href="https://linkedin.com" target="_blank" class="social-link" style="font-size:.68rem;font-weight:700" title="LinkedIn">in</a>
+            <a href="https://wa.me/919963639252" target="_blank" class="social-link" title="WhatsApp">💬</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h5>Mechanical</h5>
+          <ul>
+            <li><a href="#" onclick="scrollToCard('svc-3d-modelling');return false">3D Modelling & 2D Drafting</a></li>
+            <li><a href="#" onclick="scrollToCard('svc-mech-drawings');return false">Mechanical Drawings</a></li>
+            <li><a href="#" onclick="scrollToCard('svc-assembly');return false">Assembly Drawings</a></li>
+            <li><a href="#" onclick="scrollToCard('svc-tolerance');return false">Tolerance & GD&T</a></li>
+            <li><a href="#" onclick="scrollToCard('svc-sheet-metal');return false">Sheet Metal Design</a></li>
+            <li><a href="#" onclick="scrollToCard('svc-reverse-eng');return false">Reverse Engineering</a></li>
+            <li><a href="#" onclick="scrollToCard('svc-plant-eng');return false">Plant Engineering</a></li>
+            <li><a href="#" onclick="scrollToCard('svc-bim');return false">BIM Services</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Software</h5>
+          <ul>
+            <li><a href="#" onclick="scrollToCard('svc-web-apps');return false">Web Applications</a></li>
+            <li><a href="#" onclick="scrollToCard('svc-mobile-apps');return false">Mobile Apps</a></li>
+            <li><a href="#" onclick="scrollToCard('svc-custom-sw');return false">Custom Software</a></li>
+            <li><a href="#" onclick="scrollToCard('svc-erp-crm');return false">ERP / CRM Solutions</a></li>
+            <li><a href="#" onclick="scrollToCard('svc-ui-ux');return false">UI/UX Design</a></li>
+            <li><a href="#" onclick="scrollToCard('svc-api');return false">API Integration</a></li>
+            <li><a href="#" onclick="scrollToCard('svc-cloud');return false">Cloud Solutions</a></li>
+            <li><a href="#" onclick="scrollToCard('svc-cybersec');return false">Cybersecurity & QA</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Company</h5>
+          <ul>
+            <li><a href="#" onclick="scrollToSection('about');return false">About Us</a></li>
+            <li><a href="#" onclick="scrollToSection('process');return false">Our Process</a></li>
+            <li><a href="#" onclick="scrollToSection('industries');return false">Industries</a></li>
+            <li><a href="#" onclick="scrollToSection('contact');return false">Contact Us</a></li>
+            <li><a href="#" onclick="scrollToSection('contact');return false">Get a Quote</a></li>
+            <li><a href="mailto:info.sktinnovationspvtltd@gmail.com">Careers</a></li>
+          </ul>
+          <div style="margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.07)">
+            <div style="font-size:.75rem;color:rgba(255,255,255,.38);margin-bottom:7px">📞 <a href="tel:9963639252" style="color:var(--gold)">+91 99636 39252</a></div>
+            <div style="font-size:.75rem;color:rgba(255,255,255,.38)">✉ <a href="mailto:info.sktinnovationspvtltd@gmail.com" style="color:var(--gold);word-break:break-all">info.sktinnovationspvtltd@gmail.com</a></div>
+            <div style="font-size:.75rem;color:rgba(255,255,255,.38);margin-top:6px">📍 Guntur, Andhra Pradesh</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-mid">
+    <div class="footer-mid-inner">
+      <div class="footer-certs">
+        <div class="footer-cert-item"><div class="footer-cert-icon">✅</div>ISO Quality Standards</div>
+        <div class="footer-cert-item"><div class="footer-cert-icon">🔒</div>NDA Protected</div>
+        <div class="footer-cert-item"><div class="footer-cert-icon">⚡</div>On-Time Delivery</div>
+        <div class="footer-cert-item"><div class="footer-cert-icon">🌍</div>Global Clients</div>
+      </div>
+      <div class="footer-contact-mini">
+        <a href="tel:9963639252">📞 +91 99636 39252</a>
+        <a href="mailto:info.sktinnovationspvtltd@gmail.com">✉ info.sktinnovationspvtltd@gmail.com</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-bottom-inner">
+      <p>© 2025 SKT Innovations Private Limited. All rights reserved.</p>
+      <p>Designed & Developed with ❤️ in Guntur, Andhra Pradesh</p>
+    </div>
+  </div>
+</footer>
+
+<a id="wa" href="https://wa.me/919963639252?text=Hi%20SKT%20Innovations%2C%20I%20am%20interested%20in%20your%20services." target="_blank" title="WhatsApp">💬</a>
+<button id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">↑</button>
+
+<script>
+function scrollToSection(id) {
+  const el = document.getElementById(id);
+  if (el) {
+    let offset = 90;
+    if (id === 'contact') {
+      offset = window.innerWidth <= 768 ? -200 : -150;
+    }
+    const top = el.getBoundingClientRect().top + window.scrollY - offset;
+    window.scrollTo({ top, behavior: 'smooth' });
+  }
+}
+
+function scrollToCard(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const offset = 90;
+  const top = el.getBoundingClientRect().top + window.scrollY - offset;
+  window.scrollTo({ top, behavior: 'smooth' });
+  el.style.transition = 'box-shadow .3s';
+  el.style.boxShadow = '0 0 0 3px var(--gold), 0 8px 32px rgba(232,160,32,.25)';
+  setTimeout(() => { el.style.boxShadow = ''; }, 2000);
+}
+
+function goHome() {
+  closeDetail();
+  setTimeout(() => { window.scrollTo({ top: 0, behavior: 'auto' }); }, 50);
+}
+
+function closeDetailGoToCard(cardId) {
+  closeDetail();
+  setTimeout(() => { scrollToCard(cardId); }, 60);
+}
+
+function closeDetailGoToSection(sectionId) {
+  closeDetail();
+  setTimeout(() => { scrollToSection(sectionId); }, 60);
+}
+
+let currentServiceId = '';
+
+function openDetail(id) {
+  currentServiceId = id;
+  const d = SD[id];
+  if (!d) return;
+
+  const delHTML = d.deliverables.map(x => `<div class="del-row"><div class="del-check">✓</div><span>${x}</span></div>`).join('');
+  const toolHTML = d.tools.map(x => `<span class="tool-chip">${x}</span>`).join('');
+  const procHTML = d.process.map((x, i) => `<div class="dp-step"><div class="dp-n">${String(i+1).padStart(2,'0')}</div><p>${x}</p></div>`).join('');
+  const faqHTML = d.faqs.map(([q, a]) => `<div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">${q}<span class="faq-icon">+</span></div><div class="faq-a"><div class="faq-a-inner">${a}</div></div></div>`).join('');
+  const relHTML = d.related.map(r => `<div class="rel-card" onclick="openDetail('${r}')"><div class="rel-img"><img src="${relImg[r]}" alt="${relN[r]}" loading="lazy"></div><div class="rel-body"><h4>${relN[r]}</h4><p>Click to explore →</p></div></div>`).join('');
+  const galHTML = `<img src="${d.gallery[0]}" alt="" loading="lazy"><img src="${d.gallery[1]}" alt="" loading="lazy"><img src="${d.gallery[2]}" alt="" loading="lazy">`;
+
+  document.getElementById('detail-content').innerHTML = `
+  <div class="detail-hero">
+    <img src="${d.hero}" alt="${d.title}" loading="eager">
+    <div class="detail-hero-ov"></div>
+    <div class="detail-hero-content">
+      <span class="section-tag">${d.icon} ${d.cat}</span>
+      <h1>${d.title}</h1>
+      <p>${d.desc}</p>
+    </div>
+  </div>
+  <div class="detail-body">
+    <div class="detail-main-grid">
+      <div class="detail-about">
+        <h2>About This Service</h2>
+        <p>${d.desc}</p><p>${d.desc2}</p><p>${d.desc3}</p>
+        <h2 style="font-size:1.4rem;margin-top:30px">Key Benefits & Deliverables</h2>
+        <ul>${d.deliverables.map(x => `<li>${x}</li>`).join('')}</ul>
+        <div class="detail-gallery">${galHTML}</div>
+      </div>
+      <div>
+        <div class="detail-box"><h3>What You Get</h3>${delHTML}</div>
+        <div class="detail-box"><h3>Tools & Technologies</h3><div class="tools-wrap">${toolHTML}</div></div>
+        <div class="detail-proc"><h3>Our Process</h3>${procHTML}</div>
+      </div>
+    </div>
+    <div class="detail-faq"><h2>Frequently Asked Questions</h2>${faqHTML}</div>
+    <div class="related"><h2>Related Services</h2><div class="related-grid">${relHTML}</div></div>
+    <div class="detail-cta">
+      <h3>Ready to Get Started?</h3>
+      <p>Tell us about your project and we'll respond with a tailored proposal within 24 hours.</p>
+      <button class="btn-detail-cta" onclick="closeDetailGoToSection('contact')">📨 Request a Free Quote</button>
+    </div>
+  </div>`;
+
+  const p = document.getElementById('detail-page');
+  p.classList.add('open');
+  p.scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+}
+
+function closeDetail() {
+  document.getElementById('detail-page').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function backToService() {
+  if (currentServiceId) {
+    closeDetail();
+    setTimeout(() => { scrollToCard(currentServiceId); }, 60);
+  } else {
+    goHome();
+  }
+}
+
+function toggleFaq(el) {
+  const item = el.parentElement;
+  document.querySelectorAll('.faq-item').forEach(f => { if (f !== item) f.classList.remove('open'); });
+  item.classList.toggle('open');
+}
+
+setTimeout(() => { const p = document.getElementById('preloader'); if (p) p.style.display = 'none'; }, 2700);
+
+function toggleMenu() { document.getElementById('mobileNav').classList.toggle('open'); }
+
+function toggleDetailMenu() { document.querySelector('.detail-nav').classList.toggle('open'); }
+
+function toggleDetailDropdown(e) {
+  if (window.innerWidth > 768) return;
+  e.preventDefault();
+  const item = e.currentTarget.closest('.detail-nav-item');
+  const allItems = document.querySelectorAll('.detail-nav-item');
+  allItems.forEach(i => {
+    if (i !== item) i.classList.remove('open');
+  });
+  item.classList.toggle('open');
+}
+
+document.addEventListener('click', (e) => {
+  const nav = document.querySelector('.detail-nav');
+  const hamburger = document.querySelector('.detail-hamburger');
+  if (window.innerWidth <= 768) {
+    if (nav && !nav.contains(e.target) && !hamburger.contains(e.target)) {
+      nav.classList.remove('open');
+    }
+  }
+});
+
+const obs = new IntersectionObserver(e => {
+  e.forEach(en => { if (en.isIntersecting) en.target.classList.add('visible'); });
+}, { threshold: .1 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+window.addEventListener('scroll', () => {
+  document.getElementById('btt').style.display = window.scrollY > 400 ? 'flex' : 'none';
+});
+
+function handleFormSubmit() {
+
+  const form = document.getElementById('contactForm');
+  if (!form.checkValidity()) {
+    alert('Please fill all required fields');
+    return;
+  }
+  const btn = document.getElementById('submitBtn');
+  btn.textContent = '⏳ Sending...'; btn.disabled = true;
+  setTimeout(() => {
+    document.getElementById('form-success').style.display = 'block';
+    btn.textContent = '✅ Sent!';
+    form.reset();
+    setTimeout(() => {
+      document.getElementById('form-success').style.display = 'none';
+      btn.textContent = '📨 Submit Enquiry'; btn.disabled = false;
+    }, 5000);
+  }, 1500);
+}
+
+const secs = document.querySelectorAll('section[id],div[id]');
+const nls = document.querySelectorAll('.nav-link');
+window.addEventListener('scroll', () => {
+  let c = '';
+  secs.forEach(s => { if (window.scrollY >= s.offsetTop - 110) c = s.id; });
+  nls.forEach(l => {
+    l.classList.remove('active');
+    if (l.getAttribute && l.getAttribute('href') === '#' + c) l.classList.add('active');
+  });
+});
+
+const SD = {
+  '3d-modelling':{cat:'Mechanical Engineering',icon:'🏗️',title:'3D Modelling & 2D Drafting',
+    hero:'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=1600&q=88&auto=format&fit=crop',
+    desc:'We deliver precision-engineered 3D models and manufacturing-ready 2D drawings that meet the highest industry standards. Our experienced CAD team uses SolidWorks, CATIA, Siemens NX and AutoCAD to produce deliverables that streamline your production process and eliminate costly shop-floor errors.',
+    desc2:'Whether you need complex multi-part assemblies, detailed component drawings, or full product documentation packages, every dimension, tolerance, GD&T callout and annotation is accurate and production-ready from day one.',
+    desc3:'Deliverables are fully integrated with your PLM/PDM systems and provided in all major formats — STEP, IGES, DXF, PDF and native CAD files — along with revision control and version management.',
+    deliverables:['Fully parametric 3D part & assembly models','Manufacturing-ready 2D drawings with GD&T','Exploded view & assembly drawings','Bill of Materials (BOM) generation','Design for Manufacturability (DFM) review','Multi-format delivery (STEP, IGES, DXF, DWG, PDF)'],
+    tools:['SolidWorks','CATIA V5/V6','Siemens NX','AutoCAD','Inventor','PTC Creo'],
+    process:['Requirements analysis & CAD standards review','3D modelling from sketches, specs or scans','Assembly modelling & interference checking','2D drawing creation with tolerances & GD&T','Quality review & client approval cycle','Final multi-format delivery'],
+    faqs:[['What CAD formats do you deliver?','STEP, IGES, DXF, DWG, STL, PDF and all native formats — SolidWorks, CATIA, NX, AutoCAD — are included as standard.'],['How do you ensure dimensional accuracy?','Every model undergoes mass-property checks, interference analysis and drawing validation against your specs before delivery.'],['Can you match our company drawing standards?','Yes. We adapt to your title blocks, layer conventions, annotation styles and revision control requirements.'],['What is your turnaround time?','Simple parts: 24–48 hours. Complex assemblies: 3–5 business days. Rush delivery is available.']],
+    related:['mech-drawings','sheet-metal','product-dev'],
+    gallery:['https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&q=80','https://images.unsplash.com/photo-1565008447742-97f6f38c985c?w=800&q=80','https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?w=800&q=80']},
+
+  'mech-drawings':{cat:'Mechanical Engineering',icon:'📏',title:'Mechanical Drawings',
+    hero:'https://images.unsplash.com/photo-1565008447742-97f6f38c985c?w=1600&q=88&auto=format&fit=crop',
+    desc:'We produce detailed, standards-compliant mechanical drawings for components, parts and machinery that are ready for manufacturing, procurement and inspection.',
+    desc2:'Our drafters are experts in ISO, ASME, DIN, BS and company-specific drawing standards. Drawings include all critical details — material callouts, surface finish symbols, weld notations, heat treatment specs and drawing history blocks.',
+    desc3:'Whether you need first-article drawings, production drawings, maintenance drawings or vendor drawings, we deliver files that are accurate, legible and revision-controlled.',
+    deliverables:['Detail part drawings with full dimensions','Section views, auxiliary views & detail views','Material, finish & heat treatment callouts','Weld symbol & joint detail drawings','Title block, revision history & drawing register','Multi-format delivery (DWG, DXF, PDF, native)'],
+    tools:['AutoCAD','SolidWorks','CATIA','Inventor','DraftSight','Bluebeam Revu'],
+    process:['Review of specs, sketches or existing models','Standard selection & drawing template setup','Drafting with full annotation','View arrangement & section creation','QA review & dimensional check','Final delivery & revision archive'],
+    faqs:[['Which drawing standards do you use?','ISO 128, ASME Y14.5, DIN, BS 8888 and company-specific standards — we match your requirements.'],['Can you create drawings from physical samples?','Yes — combined with measurement and reverse engineering, we can produce complete drawings from physical parts.'],['Do you provide bilingual drawings?','Yes — title blocks and notes in English + any other language on request.'],['How many revisions are included?','Two full revision rounds are included as standard; additional revisions at hourly rate.']],
+    related:['3d-modelling','tolerance'],
+    gallery:['https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=800&q=80','https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&q=80','https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=800&q=80']},
+
+'tolerance':{cat:'Mechanical Engineering',icon:'📐',title:'Tolerance & GD&T',
+    hero:'https://images.unsplash.com/photo-1518770660439-4636190af475?w=1600&q=88&auto=format&fit=crop',
+    desc:'We provide expert Geometric Dimensioning & Tolerancing services to ensure your components assemble correctly, function reliably and are manufactured economically.',
+    desc2:'Our GD&T engineers are certified in ASME Y14.5 and ISO 1101 standards. We review, apply and optimise tolerances across entire assemblies — balancing functional requirements against manufacturing capability.',
+    desc3:'Tolerance stack-up analysis identifies critical chains before production, preventing costly redesigns and ensuring first-article approval rates are maximised.',
+    deliverables:['ASME Y14.5 / ISO 1101 GD&T drawings','1D & 3D tolerance stack-up analysis reports','Process capability vs tolerance recommendations','Datum reference frame (DRF) definition','Functional gauge specifications','GD&T training documentation for your team'],
+    tools:['VisVSA','CETOL 6σ','SolidWorks TolAnalyst','CATIA FTA','AutoCAD','Excel Stack-up Tools'],
+    process:['Functional requirement review','Datum selection & DRF definition','GD&T symbol application to drawings','Stack-up analysis of critical features','Manufacturing capability comparison','Final drawing annotation & report'],
+    faqs:[['Why is GD&T better than coordinate tolerancing?','GD&T communicates design intent precisely, maximises manufacturing tolerance zones (saving cost) and eliminates drawing interpretation disputes.'],['Can you review existing drawings for GD&T errors?','Yes — drawing audits identify incorrect, incomplete or ambiguous GD&T callouts and provide corrected versions.'],['What is tolerance stack-up analysis?','It calculates whether a chain of tolerances allows parts to assemble correctly in worst-case and statistical scenarios.'],['Do you provide training for our engineers?','Yes — on-site or remote GD&T training workshops aligned to ASME Y14.5 or ISO 1101.']],
+    related:['mech-drawings','3d-modelling'],
+    gallery:['https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=800&q=80','https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=800&q=80','https://images.unsplash.com/photo-1565008447742-97f6f38c985c?w=800&q=80']},
+
+  'sheet-metal':{cat:'Mechanical Engineering',icon:'🔩',title:'Sheet Metal Design',hero:'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?w=1600&q=88',desc:'Our sheet metal design experts combine precision engineering with deep manufacturing knowledge. From simple brackets to complex multi-piece enclosures, every component is optimized for bending, punching, stamping, welding and fabrication processes.',desc2:'We apply thorough knowledge of material properties, minimum bend radii, K-factors, springback and forming limits to ensure designs translate perfectly from digital model to fabricated part.',desc3:'Deliverables include parametric 3D models with full bend data, DXF flat patterns ready for laser or waterjet cutting, and fully dimensioned 2D drawings with GD&T callouts and finish specifications.',deliverables:['3D sheet metal models with complete bend data','Flat pattern / blank development with DXF export','Bend allowance & K-factor calculations','Tooling & die clearance design','GD&T annotated 2D manufacturing drawings','Weld symbol & surface finish specifications'],tools:['SolidWorks Sheet Metal','CATIA Sheet Metal','Inventor','AutoCAD','Solid Edge','Siemens NX'],process:['Material & gauge selection review','3D sheet metal modelling with bend tables','Flat pattern & blank calculation','Tooling sequence planning','2D drawing creation with GD&T','DXF / native format delivery'],faqs:[['Which materials do you design for?','Mild steel, stainless steel, aluminium, copper, brass, galvanised steel and advanced high-strength steels.'],['Can you design for our specific press brake?','Yes. We tailor designs to your press brake, laser cutter, punch press or stamping tool library.'],['Do you provide flat patterns for cutting?','Yes — all sheet metal designs include flat patterns as DXF files ready for laser or waterjet machines.'],['Can you design weld assemblies?','Yes — complete welded assemblies including weld symbols, joint design and post-weld machining requirements.']],related:['3d-modelling','mech-drawings','product-dev'],gallery:['https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=800&q=80','https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&q=80','https://images.unsplash.com/photo-1565008447742-97f6f38c985c?w=800&q=80']},
+
+  'product-dev':{cat:'Mechanical Engineering',icon:'📦',title:'New Product Development',hero:'https://images.unsplash.com/photo-1565008447742-97f6f38c985c?w=1600&q=88',desc:'We partner with you from the earliest concept through to a production-ready product. Our NPD service covers industrial design, detailed engineering, FEA simulation, DFM/DFA analysis and prototype documentation — accelerating time-to-market while reducing risk.',desc2:'Our structured phase-gate approach ensures design decisions account for manufacturing constraints, cost targets and regulatory requirements — eliminating expensive late-stage redesigns.',desc3:'We operate as your complete outsourced design department or work alongside your internal team, scaling resources to match project demands with documented results at every milestone.',deliverables:['Concept sketches & ideation documentation','Detailed 3D parametric CAD models','DFMA / DFM / DFA analysis reports','Prototype-ready engineering drawings','Tolerance analysis & stack-up studies','Full production documentation package'],tools:['SolidWorks','CATIA','ANSYS Simulation','Keyshot Rendering','3D Print Prep','PTC Creo'],process:['Concept & requirements definition','Preliminary design & feasibility study','Detailed 3D design & simulation','DFM / prototype documentation','Design review & client sign-off','Production release package'],faqs:[['Do you cover industrial design too?','Yes — form, ergonomics and aesthetics alongside detailed mechanical engineering in an integrated workflow.'],['Can you help with regulatory compliance?','Yes — ISO, ASME, EN, RoHS; documentation for CE and UL certification.'],['What simulation do you perform?','FEA stress analysis, thermal simulation, fatigue studies and tolerance analysis using ANSYS and SolidWorks Simulation.'],['Do you liaise with manufacturers?','Yes — we can work directly with your manufacturing partners to provide the technical documentation they need.']],related:['3d-modelling','sheet-metal','reverse-eng'],gallery:['https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=800&q=80','https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?w=800&q=80','https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=800&q=80']},
+
+  'reverse-eng':{cat:'Mechanical Engineering',icon:'🔄',title:'Reverse Engineering',hero:'https://images.unsplash.com/photo-1518770660439-4636190af475?w=1600&q=88',desc:'We recreate accurate, production-ready digital models from physical parts using advanced 3D scanning and precision measurement. Ideal for legacy components with no existing CAD data, competitive benchmarking or design improvement projects.',desc2:'Our scan-to-CAD workflow captures complex surfaces with high-accuracy 3D scanners, then converts them into clean, fully parametric CAD models ready for modification, simulation and re-manufacturing.',desc3:'Deviation analysis reports validate that the digital model accurately represents the physical part within your specified tolerances — giving you full confidence in every downstream process.',deliverables:['Point cloud data capture & processing','Surface reconstruction & organic surface modelling','Fully parametric 3D CAD models','Dimensional deviation analysis report','2D engineering drawings from reverse model','Material identification & process recommendations'],tools:['Geomagic Design X','Artec Studio','FARO Scanner','SolidWorks','CATIA','PolyWorks Inspector'],process:['Physical part measurement & 3D scanning','Point cloud cleaning & alignment','Surface reconstruction & CAD modelling','Parametric feature tree creation','Deviation analysis & validation','2D drawing generation & delivery'],faqs:[['What part types can you reverse engineer?','Castings, forgings, machined parts, sheet metal, plastic injection moulded parts and complex organic shapes.'],['How accurate is the process?','±0.01mm for precision parts to ±0.1mm for larger structural components, depending on scanning method.'],['Can I get a parametric model for editing?','Yes — fully parametric models with a clean feature tree, not just surface models.'],['Do you recommend materials?','Yes — based on the physical part, visible manufacturing processes and application context.']],related:['3d-modelling','digitization','product-dev'],gallery:['https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=800&q=80','https://images.unsplash.com/photo-1565008447742-97f6f38c985c?w=800&q=80','https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?w=800&q=80']},
+
+  'digitization':{cat:'Mechanical Engineering',icon:'🖥️',title:'Digitization Services (2D & 3D)',hero:'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=1600&q=88',desc:'We convert paper drawings, hand sketches, blueprints and physical parts into accurate, standards-compliant digital CAD files — essential for modernising legacy engineering documentation.',desc2:'Our digitization team maintains full dimensional fidelity and adheres to your drawing standards — including layer management, title blocks, annotation styles, border formats and revision control conventions.',desc3:'Digitized files are delivered in all required formats, fully searchable and editable, enabling efficient reuse, modification and archiving as part of your digital engineering library.',deliverables:['Vectorized, fully editable 2D CAD drawings','Fully detailed 3D CAD models from blueprints','Organised layer & drawing structure','Standard-compliant title blocks & borders','Dimensional accuracy verification report','Multi-format delivery (DWG, STEP, IGES, PDF)'],tools:['AutoCAD','SolidWorks','CATIA','Adobe Illustrator','Scan-to-CAD Software','Bluebeam Revu'],process:['Document scanning & quality assessment','Drawing interpretation & dimension extraction','2D CAD redrafting / 3D model creation','Accuracy verification against original','Layer organisation & standard application','Final format delivery & archive structure'],faqs:[['What condition can source drawings be in?','We work from faded, damaged, hand-annotated and partial paper drawings, assessing each document before proceeding.'],['How do you handle ambiguous drawings?','We flag all ambiguities before proceeding — no assumptions are made without client confirmation.'],['Can you digitize imperial drawings?','Yes — any units, including imperial, metric or mixed, with conversion to your preferred output units.'],['Do you handle OCR of technical text?','Yes — all technical notes, material specs, revision histories and BOM data are extracted and correctly formatted.']],related:['3d-modelling','reverse-eng','cad-ams'],gallery:['https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=800&q=80','https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&q=80','https://images.unsplash.com/photo-1565008447742-97f6f38c985c?w=800&q=80']},
+
+  'cad-auto':{cat:'Mechanical Engineering',icon:'⚡',title:'CAD Automation',hero:'https://images.unsplash.com/photo-1605810230434-7631ac76ec81?w=1600&q=88',desc:'We build intelligent automation solutions that eliminate repetitive CAD tasks, dramatically reducing your design cycle time. Custom macros, parametric design tables, configurators and batch processing tools are our speciality.',desc2:'Automating drawing generation, building product configurators from spreadsheet inputs, or creating rule-based design systems — our solutions integrate seamlessly with your existing CAD environment.',desc3:'CAD automation projects typically deliver 60–80% reduction in routine design time, freeing your engineers to focus on innovation rather than repetitive drafting.',deliverables:['Custom SolidWorks / CATIA / AutoCAD macros','Parametric design tables & templates','Automated BOM & drawing generation','Design configurator tools & GUIs','Batch drawing processing scripts','Full automation documentation & user training'],tools:['SolidWorks API (VBA/C#)','CATIA VBA Macros','AutoLISP / AutoCAD API','DriveWorks','iLogic (Inventor)','Python Scripting'],process:['Workflow analysis & automation scope definition','Solution design & API prototyping','Development & unit testing','Integration testing in your CAD environment','User acceptance testing & training','Deployment & ongoing support'],faqs:[['Which CAD platforms do you automate?','SolidWorks, CATIA, AutoCAD and Inventor primarily; also NX, Solid Edge and PTC Creo on request.'],['How long does an automation project take?','Simple macros: 1–2 weeks. Complex configurators: 4–10 weeks. Fixed-price quote provided after scoping.'],['Do you train our team?','Yes — user documentation and training sessions are included in all automation deliverables.'],['Can it integrate with our PDM/PLM?','Yes — SolidWorks PDM, CATIA ENOVIA, Teamcenter and other PLM systems.']],related:['cad-ams','3d-modelling','digitization'],gallery:['https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=800&q=80','https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=800&q=80','https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&q=80']},
+
+  'plant-eng':{cat:'Mechanical Engineering',icon:'🏭',title:'Plant Engineering',hero:'https://images.unsplash.com/photo-1567361808960-dec9cb578182?w=1600&q=88',desc:'We provide comprehensive plant engineering services — facility layout design, equipment arrangement planning, piping & instrumentation diagrams, and material handling system design for manufacturing and process facilities.',desc2:'Our team understands operational flow, safety codes (OSHA, IS), fire egress requirements and production efficiency principles, ensuring your facility minimises waste, maximises throughput and meets all regulatory standards.',desc3:'We deliver traditional P&ID drawings and full 3D plant models that enable clash detection, maintenance access studies and photorealistic facility visualisations for stakeholder presentations.',deliverables:['Plant layout drawings (2D & 3D)','Piping & Instrumentation Diagrams (P&IDs)','Equipment arrangement & clearance drawings','Utility routing & distribution plans','Safety egress & fire zone layouts','3D facility models with clash detection'],tools:['AutoCAD Plant 3D','AVEVA Everything3D','SmartPlant','Navisworks','AutoCAD','SolidWorks'],process:['Site survey & space assessment','Equipment list & layout concept','P&ID development','3D plant modelling','Clash detection & resolution','Final drawing package & review'],faqs:[['Which industry standards do you design to?','IS, OSHA, ASME B31.3, IEC and other relevant standards depending on your industry and location.'],['Can you work from existing facility drawings?','Yes — we incorporate existing building layouts and utility drawings into new equipment layouts.'],['Do you provide 3D models for contractors?','Yes — Navisworks NWD/NWC, IFC models and PDF 3D views.'],['Can you design conveyor systems?','Yes — conveyor layout, overhead crane clearances, forklift aisle design and AGV path planning.']],related:['structural','bim','3d-modelling'],gallery:['https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=80','https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=800&q=80','https://images.unsplash.com/photo-1486325212027-8081e485255e?w=800&q=80']},
+
+  'structural':{cat:'Mechanical Engineering',icon:'🏗️',title:'Structural Engineering',hero:'https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1600&q=88',desc:'Our structural engineering services cover steel structure design, connection design, rebar detailing and shop drawing preparation for industrial, commercial, infrastructure and residential construction projects.',desc2:'We work closely with architects, fabricators and contractors to ensure structural designs are optimised for both performance and constructability — delivering drawings ready for fabrication or site without ambiguity.',desc3:'Tekla and Revit Structure models support full clash coordination with MEP and architectural disciplines, enabling integrated BIM delivery at all LOD levels from concept through to construction.',deliverables:['Structural steel shop drawings & GA drawings','Rebar detailing & Bar Bending Schedules (BBS)','Connection design drawings & calculations','Anchor bolt & foundation plans','3D structural models (Tekla / Revit)','Clash detection reports (Navisworks)'],tools:['Tekla Structures','STAAD.Pro','ETABS','AutoCAD Structural','Revit Structure','Advance Steel'],process:['Structural concept & loading review','Analysis model setup & load combinations','Member design & optimisation','Connection design & detailing','Drawing production & QC','IFC / model delivery & coordination'],faqs:[['Do you do full structural analysis?','Yes — STAAD.Pro and ETABS including seismic, wind and gravity load combinations.'],['Which codes do you design to?','IS 800, IS 456, AISC, BS 5950, Eurocode 3 and other codes as required by your project.'],['Can you detail prefabricated structures?','Yes — PEB detailing, portal frames and modular structural systems.'],['Do you provide BBS for reinforcement?','Yes — IS 2502 compliant rebar drawings and Bar Bending Schedules.']],related:['bim','plant-eng','3d-modelling'],gallery:['https://images.unsplash.com/photo-1486325212027-8081e485255e?w=800&q=80','https://images.unsplash.com/photo-1567361808960-dec9cb578182?w=800&q=80','https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=800&q=80']},
+
+  'bim':{cat:'Mechanical Engineering',icon:'🏢',title:'BIM Services',hero:'https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1600&q=88',desc:'We provide end-to-end Building Information Modeling services for architectural, structural, MEP and infrastructure projects at all LOD levels — from 100 through to 500, supporting design coordination, quantity takeoff, construction planning and facility management.',desc2:'Following ISO 19650, BIM Level 2 (UK) and regional requirements, we deliver models that support the entire project lifecycle from design through operations.',desc3:'Navisworks coordination reduces costly RFIs and on-site conflicts significantly — saving time and budget for every project stakeholder.',deliverables:['Architectural & structural Revit BIM models','MEP coordination models & clash reports','4D construction sequencing simulations','5D quantity takeoff & cost estimation','As-built models & COBie data exports','BIM Execution Plan (BEP) preparation'],tools:['Autodesk Revit','Navisworks','BIM 360 Docs','Tekla Structures','Dynamo Scripting','Solibri Model Checker'],process:['BEP & BIM standards review','Discipline model setup & linking','Coordinated model development','Clash detection & issue resolution','4D/5D overlay & QTO extraction','As-built update & COBie export'],faqs:[['What LOD levels do you deliver?','LOD 100 (concept) through to LOD 500 (as-built), tailored to your project stage.'],['Do you follow ISO 19650?','Yes — Parts 1 and 2 for information management and delivery.'],['Can you work on our existing Revit models?','Yes — we audit, clean and develop existing models from other teams or previous stages.'],['Do you provide clash detection reports?','Yes — full Navisworks clash detection with detailed reports and resolution recommendations.']],related:['structural','plant-eng','3d-modelling'],gallery:['https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=80','https://images.unsplash.com/photo-1567361808960-dec9cb578182?w=800&q=80','https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=800&q=80']},
+
+  'cad-ams':{cat:'Mechanical Engineering',icon:'🛠️',title:'CAD AMS Services',hero:'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1600&q=88',desc:'Our CAD Application Management Services provide ongoing technical support, data management, library administration and system administration for your CAD/PLM ecosystem — ensuring maximum uptime, data integrity and productivity for your engineering teams.',desc2:'Flexible engagement models from ad-hoc support to fully managed 24/7 agreements, covering SolidWorks, CATIA, NX, AutoCAD and associated PDM/PLM systems.',desc3:'Our AMS team proactively manages CAD performance, library health, user access and system configurations so your engineers can focus on design — not IT issues.',deliverables:['CAD system administration & configuration','PDM/PLM data management & vault maintenance','Custom template & standard library development','User training programmes & onboarding','System health monitoring & performance reporting','License management & vendor liaison'],tools:['SolidWorks PDM Professional','CATIA ENOVIA','Teamcenter','Autodesk Vault','PTC Windchill','SharePoint'],process:['System audit & baseline assessment','SLA definition & support scope agreement','Onboarding & knowledge transfer','Ongoing support & change management','Monthly reporting & review','Continuous improvement recommendations'],faqs:[['What are your support hours?','Business hours Mon–Sat 9AM–7PM IST; 24/7 under Premium AMS agreement.'],['Can you manage multiple CAD platforms?','Yes — SolidWorks + AutoCAD, CATIA + NX and Revit + Tekla combinations.'],['Is user training included?','Yes — monthly/quarterly sessions and on-demand support calls.'],['How do you handle data migration?','Full PDM vault migrations with metadata mapping, file conversion and zero data loss validation.']],related:['cad-auto','3d-modelling','digitization'],gallery:['https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=800&q=80','https://images.unsplash.com/photo-1605810230434-7631ac76ec81?w=800&q=80','https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=800&q=80']},
+
+  'web-apps':{cat:'Software Development',icon:'🌐',title:'Web Application Development',hero:'https://images.unsplash.com/photo-1547658719-da2b51169166?w=1600&q=88',desc:'We design and build high-performance, scalable web applications that deliver exceptional user experiences. From B2B SaaS platforms and enterprise portals to customer-facing marketplaces, our full-stack team covers the complete development lifecycle.',desc2:'Modern frameworks and cloud-native architectures ensure every application is fast, secure, maintainable and ready to scale, backed by comprehensive testing and CI/CD pipelines.',desc3:'Every application is mobile-responsive, WCAG 2.1 accessible and optimised for Core Web Vitals — improving both user retention and search rankings.',deliverables:['Responsive full-stack web application','Role-based access control & authentication','REST / GraphQL API backend','Admin dashboard & content management','Database design & performance optimisation','CI/CD pipeline & cloud deployment'],tools:['React.js / Next.js','Node.js / Express','Django / FastAPI','PostgreSQL / MongoDB','Redis','AWS / Vercel / GCP'],process:['Discovery & architecture planning','UI/UX wireframing & design','Frontend & backend development','Integration & API development','QA testing & performance optimisation','Deployment & handover'],faqs:[['Do you provide post-launch support?','Yes — maintenance retainers covering bug fixes, security patches, feature additions and monitoring.'],['How do you handle security?','OWASP Top 10, OAuth2/JWT authentication, input validation, rate limiting and regular security audits.'],['Can you work with our existing API?','Yes — we build new frontends on existing APIs or integrate new backend services into existing applications.'],['Do you build multi-tenant SaaS?','Yes — multi-tenancy, subscription billing (Razorpay, Stripe) and usage analytics are common in our SaaS projects.']],related:['mobile-apps','ui-ux','api'],gallery:['https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=800&q=80','https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&q=80','https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80']},
+
+  'mobile-apps':{cat:'Software Development',icon:'📱',title:'Mobile App Development',hero:'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=1600&q=88',desc:'We build cross-platform mobile applications delivering native-quality experiences on both iOS and Android. Our team specialises in Flutter and React Native for maximum code reuse without compromising performance or platform-specific behaviour.',desc2:'From consumer apps to field service tools, we handle UI design through App Store and Google Play submission, store listing optimisation and post-launch analytics setup.',desc3:'Our apps feature offline-first architecture, background sync, push notifications and deep link support as standard — reliable even in low-connectivity environments.',deliverables:['iOS & Android apps from single codebase','Offline-first architecture & background sync','Push notification system (FCM/APNs)','App Store & Play Store submission support','Analytics & crash reporting integration','Post-launch monitoring & updates'],tools:['Flutter (Dart)','React Native','Firebase (Auth, Firestore, FCM)','Supabase','Redux / Riverpod','Expo'],process:['Product scoping & user journey mapping','UI/UX design for iOS & Android HIG','Core development sprints','API integration & backend connection','Device testing & App Store compliance','Submission & post-launch support'],faqs:[['Flutter or React Native?','Flutter for pixel-perfect UI; React Native when sharing code with an existing React web codebase. We advise based on your requirements.'],['Do you publish to App Store and Play Store?','Yes — full submission including screenshots, descriptions, privacy policies and compliance reviews.'],['Can you add features to an existing app?','Yes — we audit codebases and add features, fix bugs or migrate from older frameworks.'],['How do you handle post-launch updates?','Monthly retainers covering OS compatibility updates, feature additions and security patches.']],related:['web-apps','ui-ux','api'],gallery:['https://images.unsplash.com/photo-1547658719-da2b51169166?w=800&q=80','https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=800&q=80','https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&q=80']},
+
+  'custom-sw':{cat:'Software Development',icon:'🏢',title:'Custom Software Development',hero:'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1600&q=88',desc:'We build tailor-made software solutions that fit your unique business processes — not the other way around. From production workflow management systems to business intelligence platforms and internal tooling, we deliver software that drives measurable operational value.',desc2:'Our agile methodology means you see working software every sprint, with full transparency on progress, blockers and scope — enabling you to shape the product as it evolves.',desc3:'Clean architecture, comprehensive documentation, unit tests and CI/CD pipelines ensure your software is maintainable and extensible for years after initial delivery.',deliverables:['Custom web or desktop application','Business logic & workflow automation engine','Role-based access & audit trail','Reporting, KPI dashboards & data exports','Data migration from legacy systems','Technical documentation & handover'],tools:['Python / Django / FastAPI','React / Next.js','PostgreSQL / SQLite','Redis / Celery','Docker','GitHub Actions CI/CD'],process:['Process analysis & requirements workshop','System architecture & data model design','Agile sprints with regular demos','Integration & acceptance testing','User training & documentation','Go-live & ongoing support'],faqs:[['How do you ensure requirements are met?','A structured discovery workshop documents all requirements, validated with you before development begins.'],['Can you integrate with our existing systems?','Yes — ERP, accounting software, CRM platforms, IoT devices and any system with an API.'],['Do we get source code ownership?','Yes — full source code ownership with no licensing restrictions on project completion.'],['What if requirements change during development?','Our agile process accommodates evolving requirements — scoped, estimated and prioritised with you each sprint.']],related:['web-apps','erp-crm','api'],gallery:['https://images.unsplash.com/photo-1547658719-da2b51169166?w=800&q=80','https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80','https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=800&q=80']},
+
+  'erp-crm':{cat:'Software Development',icon:'📊',title:'ERP / CRM Solutions',hero:'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1600&q=88',desc:'We implement and customise ERP and CRM solutions precisely aligned with your business operations. Whether you need a standard platform configured for your processes or a fully custom solution, we deliver systems that genuinely improve operational efficiency.',desc2:'Our implementations prioritise clean data migration, thorough user training and a smooth go-live — minimising disruption while maximising adoption and immediate productivity gains.',desc3:'Specialising in manufacturing ERP, field service CRM, distribution management and multi-location retail systems, with deep integration experience across accounting, logistics and e-commerce backends.',deliverables:['ERP/CRM implementation & configuration','Custom module & workflow development','Legacy data migration & validation','User training & change management programme','Third-party integrations (accounting, logistics, e-comm)','Ongoing support & feature enhancement'],tools:['Odoo (Open Source ERP)','Zoho CRM','Salesforce (SFDC)','Custom Python/Django ERP','React Frontend','PostgreSQL'],process:['Business process mapping & gap analysis','Platform selection & solution design','Configuration, customisation & integration','Data migration & parallel run','User acceptance testing & training','Go-live & hypercare support'],faqs:[['Which ERP/CRM platforms do you implement?','Odoo, Zoho and custom-built systems; also Salesforce and SAP B1 for larger organisations.'],['How long does ERP implementation take?','Typical Odoo SME implementation: 8–16 weeks. Custom ERP projects scoped individually.'],['Can you migrate our existing data?','Yes — extraction, cleansing, transformation and validation are core to every implementation.'],['Do you provide post go-live support?','Yes — tiered support from basic helpdesk to dedicated success manager with monthly enhancement sprints.']],related:['custom-sw','web-apps','api'],gallery:['https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&q=80','https://images.unsplash.com/photo-1547658719-da2b51169166?w=800&q=80','https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=800&q=80']},
+
+  'ui-ux':{cat:'Software Development',icon:'🎨',title:'UI/UX Design',hero:'https://images.unsplash.com/photo-1561070791-2526d30994b5?w=1600&q=88',desc:'We create digital products that are not just beautiful but genuinely intuitive and user-centred. Our research-driven design process ensures every decision serves a real user need and business objective.',desc2:'From early discovery and wireframes through to polished design systems and handoff assets, we bridge the gap between user expectations and business goals — measurably improving conversion, retention and satisfaction.',desc3:'Our design system approach produces visually consistent, scalable products — making future feature additions faster and cheaper while maintaining a premium user experience.',deliverables:['User research, interviews & persona development','Information architecture & user journey maps','Low-fidelity wireframes & flow diagrams','High-fidelity UI design (Figma)','Interactive prototype for user testing','Design system & component library (Figma)'],tools:['Figma','Adobe XD','Maze (user testing)','Hotjar / FullStory','Zeplin / Dev Mode','Principle (animation)'],process:['User research & stakeholder interviews','Information architecture design','Wireframing & low-fi prototype','Visual design & high-fi UI','Interactive prototype & user testing','Design system build & developer handoff'],faqs:[['Do you conduct user research?','Yes — interviews, surveys, competitive analysis and usability testing.'],['Do you create design systems?','Yes — scalable Figma design system with components, variants, tokens and developer documentation.'],['Can you redesign an existing product?','Yes — UX audit, pain point identification and redesign while preserving user familiarity.'],['How do you hand off to developers?','Figma Dev Mode, Zeplin or direct annotation with specs, assets, tokens and interaction notes.']],related:['web-apps','mobile-apps','custom-sw'],gallery:['https://images.unsplash.com/photo-1547658719-da2b51169166?w=800&q=80','https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&q=80','https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=800&q=80']},
+
+  'cloud':{cat:'Software Development',icon:'☁️',title:'Cloud Solutions',hero:'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1600&q=88',desc:'We design and implement robust, secure and cost-optimised cloud infrastructure — whether migrating an existing application, scaling a deployment or building cloud-native from the ground up.',desc2:'Our DevOps team establishes automated CI/CD pipelines, infrastructure-as-code, container orchestration and observability systems — giving your team confidence at every deployment.',desc3:'We continuously optimise your cloud spend, typically achieving 25–40% cost reductions through right-sizing, reserved instances, spot usage and architectural improvements.',deliverables:['Cloud architecture design & review','Infrastructure as Code (Terraform / CloudFormation)','CI/CD pipeline setup & automation','Container orchestration (Docker + Kubernetes)','Monitoring, alerting & log management','Cloud cost optimisation report & implementation'],tools:['AWS (EC2, RDS, S3, Lambda, EKS)','Azure','GCP','Docker & Kubernetes','Terraform','GitHub Actions / GitLab CI'],process:['Current state assessment & cloud readiness review','Target architecture design','IaC development & environment setup','Application migration / containerisation','Testing, failover & disaster recovery setup','Go-live, monitoring & optimisation'],faqs:[['Which cloud providers do you work with?','AWS, Azure and GCP; also multi-cloud and hybrid architectures.'],['Can you reduce our cloud bill?','Yes — typically 25–40% savings through right-sizing, scheduling and architectural changes.'],['Do you provide 24/7 monitoring?','Yes — PagerDuty / OpsGenie alerting and managed monitoring services.'],['Can you help with GDPR / ISO 27001?','Yes — compliance controls baked in: encryption, audit logging and access controls.']],related:['web-apps','api','cybersec'],gallery:['https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=800&q=80','https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&q=80','https://images.unsplash.com/photo-1547658719-da2b51169166?w=800&q=80']},
+
+  'api':{cat:'Software Development',icon:'🔗',title:'API Development & Integration',hero:'https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=1600&q=88',desc:'We build reliable, well-documented APIs that power your applications and enable seamless system integration — designed for performance, security, scalability and ease of consumption.',desc2:'From simple REST endpoints to complex event-driven microservices and third-party integrations, we deliver production-ready, thoroughly documented and future-proof APIs.',desc3:'Every API includes comprehensive OpenAPI / Swagger documentation, an integration sandbox, versioning strategy and robust error handling — making integration straightforward for any consuming team.',deliverables:['RESTful API design & development','GraphQL API implementation','Third-party API integration (payments, logistics, comms)','API documentation (Swagger / OpenAPI 3.0)','Rate limiting, authentication & authorisation','Webhook & event-driven architecture design'],tools:['FastAPI (Python)','Node.js / Express','GraphQL (Apollo)','OAuth 2.0 / JWT','Postman / Insomnia','Swagger / Redoc'],process:['API requirement scoping & contract-first design','OpenAPI specification review & approval','Endpoint development & unit testing','Integration testing & sandbox setup','Security review & documentation','Production deployment & versioning'],faqs:[['Do you follow API design best practices?','Yes — REST maturity model level 3, semantic versioning, consistent error formats and HATEOAS where appropriate.'],['Indian payment gateways?','Razorpay, PayU, CCAvenue, Paytm and international gateways like Stripe and PayPal.'],['Do you provide a sandbox?','Yes — sandbox/staging environment for integration testing before production connection.'],['How do you secure APIs?','OAuth 2.0 / API key authentication, HTTPS, rate limiting, input validation and WAF rules as standard.']],related:['web-apps','cloud','cybersec'],gallery:['https://images.unsplash.com/photo-1547658719-da2b51169166?w=800&q=80','https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&q=80','https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&q=80']},
+
+  'cybersec':{cat:'Software Development',icon:'🔒',title:'Cybersecurity & QA',hero:'https://images.unsplash.com/photo-1563206767-5b18f218e8de?w=1600&q=88',desc:'We protect your digital assets and ensure your software meets the highest quality standards — embedding security and QA best practices throughout the development lifecycle, not just at final release.',desc2:'From comprehensive automated test suites to thorough security audits and penetration testing, we give you evidence and confidence that your software is reliable, secure and production-ready.',desc3:'Our QA engineers build and maintain test automation frameworks that run on every commit — catching regressions early and giving your team the confidence to ship frequently.',deliverables:['Security audit & OWASP Top 10 assessment','Penetration testing report with remediation plan','Automated test suite (unit, integration, E2E)','CI-integrated QA pipeline','Performance & load testing report','GDPR / compliance readiness review'],tools:['Selenium / Playwright / Cypress','Jest / Pytest','OWASP ZAP','Burp Suite Pro','k6 / Locust (load testing)','SonarQube (code quality)'],process:['Scope definition & threat modelling','Security architecture review','Penetration testing & vulnerability assessment','QA test strategy & framework setup','Test automation development','Reporting, remediation & re-testing'],faqs:[['What does a penetration test involve?','Black-box, grey-box or white-box testing covering OWASP Top 10, business logic flaws and infrastructure misconfigurations.'],['How long does security testing take?','Standard web app pentest: 3–5 business days; CVSS-rated report within 48 hours of completion.'],['Can you set up testing for our existing app?','Yes — we audit the codebase, design an appropriate test strategy and implement automation without disrupting development.'],['Do you offer ongoing security monitoring?','Yes — SAST/DAST in CI pipelines and monthly security scans as part of retainer agreements.']],related:['cloud','api','web-apps'],gallery:['https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=800&q=80','https://images.unsplash.com/photo-1547658719-da2b51169166?w=800&q=80','https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&q=80']}
+};
+
+const relN = {
+  '3d-modelling':'3D Modelling','mech-drawings':'Mechanical Drawings','tolerance':'Tolerance & GD&T',
+  'sheet-metal':'Sheet Metal Design','product-dev':'Product Development','reverse-eng':'Reverse Engineering',
+  'digitization':'Digitization','cad-auto':'CAD Automation','plant-eng':'Plant Engineering','structural':'Structural Engineering',
+  'bim':'BIM Services','cad-ams':'CAD AMS','web-apps':'Web Applications','mobile-apps':'Mobile Apps',
+  'custom-sw':'Custom Software','erp-crm':'ERP / CRM','ui-ux':'UI/UX Design','cloud':'Cloud Solutions',
+  'api':'API Development','cybersec':'Cybersecurity & QA'
+};
+const relImg = {
+  '3d-modelling':'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=400&q=60',
+  'mech-drawings':'https://images.unsplash.com/photo-1565008447742-97f6f38c985c?w=400&q=60',
+  'tolerance':'https://images.unsplash.com/photo-1518770660439-4636190af475?w=400&q=60',
+  'sheet-metal':'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?w=400&q=60',
+  'product-dev':'https://images.unsplash.com/photo-1565008447742-97f6f38c985c?w=400&q=60',
+  'reverse-eng':'https://images.unsplash.com/photo-1518770660439-4636190af475?w=400&q=60',
+  'digitization':'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=400&q=60',
+  'cad-auto':'https://images.unsplash.com/photo-1605810230434-7631ac76ec81?w=400&q=60',
+  'plant-eng':'https://images.unsplash.com/photo-1567361808960-dec9cb578182?w=400&q=60',
+  'structural':'https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=400&q=60',
+  'bim':'https://images.unsplash.com/photo-1486325212027-8081e485255e?w=400&q=60',
+  'cad-ams':'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=400&q=60',
+  'web-apps':'https://images.unsplash.com/photo-1547658719-da2b51169166?w=400&q=60',
+  'mobile-apps':'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=400&q=60',
+  'custom-sw':'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=400&q=60',
+  'erp-crm':'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&q=60',
+  'ui-ux':'https://images.unsplash.com/photo-1561070791-2526d30994b5?w=400&q=60',
+  'cloud':'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=400&q=60',
+  'api':'https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=400&q=60',
+  'cybersec':'https://images.unsplash.com/photo-1563206767-5b18f218e8de?w=400&q=60'
+};
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const form = document.getElementById("contact-form");
+  const formInputs = form.querySelectorAll("input, select, textarea");
+  const submitBtn = document.getElementById("submitBtn");
+
+  formInputs.forEach((input, index) => {
+    input.addEventListener("keypress", (e) => {
+      if (e.key === "Enter" && input.tagName !== "TEXTAREA") {
+        e.preventDefault();
+        if (index < formInputs.length - 1) {
+          formInputs[index + 1].focus();
+        }
+      }
+    });
+  });
+
+
+});
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+emailjs.init("m1cr7PuFXcc43bIWv");
+
+document.getElementById("contact-form")
+.addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    emailjs.sendForm(
+        "service_l7hzggd",
+        "template_ofxivpa",
+        this
+    )
+    .then(function(){
+
+        document.getElementById("form-success").style.display = "block";
+        document.getElementById("contact-form").reset();
+
+        setTimeout(() => {
+          document.getElementById("form-success").style.display = "none";
+        }, 5000);
+
+    })
+    .catch(function(error){
+
+        alert("Failed to send.");
+
+        console.log(error);
+    });
+
+});
+</script>
+
+</body>
+</html>
